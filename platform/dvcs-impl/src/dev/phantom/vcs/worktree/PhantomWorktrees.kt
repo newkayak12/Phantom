@@ -55,7 +55,7 @@ object PhantomWorktrees {
 
   fun listCheckouts(commonDir: Path): List<Path> {
     val result = mutableListOf<Path>()
-    commonDir.parent?.let { result += it }
+    commonDir.parent?.let { result.add(it) }
     val worktrees = commonDir.resolve("worktrees")
     if (!Files.isDirectory(worktrees)) return result
     try {
@@ -63,7 +63,7 @@ object PhantomWorktrees {
         val gitDirFile = entry.resolve("gitdir")
         if (Files.isRegularFile(gitDirFile)) {
           val dotGit = entry.resolve(Files.readString(gitDirFile).trim()).normalize()
-          dotGit.parent?.let { result += it }
+          dotGit.parent?.let { result.add(it) }
         }
       }
     }
