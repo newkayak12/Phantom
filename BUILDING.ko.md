@@ -53,14 +53,14 @@ git clone --depth 1 --branch idea/262.10968.63 https://github.com/JetBrains/andr
 
 - Phantom-plugins에서 빌드한 플러그인이 번들의 업스트림 플러그인을 대신한다. 이런 플러그인은 이 저장소의 `plugins/<name>` 소스를 고쳐도 배포되는 앱이 바뀌지 않는다.
 - 다른 플러그인의 id를 별칭으로 가진 플러그인은 그 플러그인을 대체한다. Phantom-plugins 빌드와 업스트림 원본이 같이 설치된 경우 Phantom 빌드만 로드한다.
-- Marketplace 목록에서 JetBrains가 배포하는 플러그인은 빠진다. 소스 실행, internal 모드, `-Dphantom.marketplace.showAll=true`에서는 보인다.
+- Marketplace 목록에서 타사가 배포하는 플러그인은 빠진다. 소스 실행, internal 모드, `-Dphantom.marketplace.showAll=true`에서는 보인다.
 - Docker, Kubernetes, 데이터베이스 마이그레이션은 Phantom-plugins에 플러그인 프로젝트가 있다. 현재 기능 범위는 그 저장소를 참고한다.
 
 ## 플랫폼 관련 참고
 
 - 고유 식별자: `Phantom.app`, 번들 id `dev.phantom.idea`, URL scheme `phantom://`, 설정 폴더 `PhantomIDEA`
 - 업데이트 확인은 최신 Phantom GitHub 릴리스의 `updates.xml`을 요청 파라미터 없이 읽는다. `-Didea.updates.url`로 다른 곳을 지정할 수 있다.
-- JetBrains로 가는 자동 호출은 `-Dphantom.jetbrains.services=true`일 때만 나간다. `-Dphantom.plugins.official=false`는 Phantom 플러그인 저장소를 뺀다.
+- 타사로 가는 자동 호출은 `-Dphantom.jetbrains.services=true`일 때만 나간다. `-Dphantom.plugins.official=false`는 Phantom 플러그인 저장소를 뺀다.
 - macOS 앱에는 빌드 때 학습 실행으로 기록한 AOT 캐시(JDK 25 `-XX:AOTCache`)와, 번들 런타임의 compact object headers용 CDS 아카이브가 들어 있다.
 - 파일 형식 변경만으로 프로젝트 전체를 다시 스캔하지 않고, 플러그인 업데이트 후 다음에 열 때 모든 파일을 다시 확인하지 않는다.
 - 라이브러리 텍스트 파일은 Find in Files 인덱스에서 뺀다(작성자 프로젝트 기준 trigram 인덱스 369MB에서 84MB).

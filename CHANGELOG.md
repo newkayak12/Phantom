@@ -17,6 +17,7 @@
 
 ## 미배포 (v26.11.13.1 이후)
 
+- 문서: README와 BUILDING 본문에서 업체 이름을 빼고 "타사"로 적었다. 이름은 상표 섹션에만 남긴다.
 - PRIVACY: GraphQL 플러그인의 "Run GraphQL Query"가 사용자가 입력한 엔드포인트로 보내는 요청을 추가했다.
 - 문서: README를 사용자용으로 다시 썼다(장점과 벤치마크, 설치와 업데이트, 처음 실행, 기능, 개인정보 요약, FAQ). 빌드 방법과 내부 참고 사항은 새 BUILDING.md, BUILDING.ko.md로 옮겼다.
 - 저장소 규칙(AGENTS.md): 빌드와 테스트 확인은 PR CI에 맡기고 로컬 Bazel 빌드는 필요할 때만 돌린다. worktree마다 뜨는 Bazel 서버(-Xmx10g)가 에이전트 병렬 작업 중 스왑을 일으켰다.

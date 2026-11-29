@@ -30,7 +30,7 @@ Phantom은 Java, Kotlin, Spring Boot, JPA로 하는 JVM 백엔드 개발을 위�
 - **프로젝트가 열리기까지 약 3배 빠름.** 같은 플랫폼 버전의 타 IDE 5.14초, Phantom 1.72초
 - **메모리 약 60% 적게 사용.** 상주 메모리 807MB 대 298MB, 로드되는 플러그인 162개 대 47개
 - **쓰는 플러그인만 설치.** Java, Kotlin, Gradle, Maven, Spring, JPA, HTTP 요청, 데이터베이스는 프로젝트에 필요할 때 설치
-- **기본적으로 조용함.** 사용 통계와 홍보 없음, JetBrains 서비스로 가는 자동 호출은 꺼져 있음
+- **기본적으로 조용함.** 사용 통계와 홍보 없음, 타사 서비스로 가는 자동 호출은 꺼져 있음
 - **GitHub에서 업데이트.** Phantom GitHub 릴리스를 확인하고, macOS에서는 앱을 제자리에서 교체
 
 | | 타 IDE | Phantom |
@@ -103,15 +103,15 @@ GitHub 저장소(`owner/repo`)라면 어떤 것이든 플러그인 저장소로 
 
 ### Backup and Sync
 
-Backup and Sync는 사용자가 가진 git 저장소로 백업한다. 저장소 이름만 지정하면 되고, JetBrains 계정으로는 아무것도 보내지 않는다.
+Backup and Sync는 사용자가 가진 git 저장소로 백업한다. 저장소 이름만 지정하면 되고, 타사 계정으로는 아무것도 보내지 않는다.
 
 ### gh로 GitHub 로그인
 
-GitHub 로그인은 account.jetbrains.com을 거치지 않는다. `gh auth token`을 그대로 쓴다(토큰 로그인 창의 From gh CLI 버튼).
+GitHub 로그인은 타사 계정 서비스를 거치지 않는다. `gh auth token`을 그대로 쓴다(토큰 로그인 창의 From gh CLI 버튼).
 
 ## 개인정보
 
-Phantom과 플러그인은 아무것도 수집하지 않고, Phantom 서버도 없다. 사용 통계는 꺼져 있고, JetBrains 서비스로 가는 자동 요청(오류 리포트, 로그 업로드, 설문, 플러그인 추천 등)은 `-Dphantom.jetbrains.services=true`로 실행하지 않는 한 나가지 않는다. 업데이트와 플러그인 때문에 GitHub에는 접속하고, 사용자가 직접 요청하는 경우(JDK 다운로드, Grazie 언어 추가 등) 다른 곳에도 접속한다. 전체 목록은 [PRIVACY.ko.md](PRIVACY.ko.md)를 참고한다.
+Phantom과 플러그인은 아무것도 수집하지 않고, Phantom 서버도 없다. 사용 통계는 꺼져 있고, 타사 서비스로 가는 자동 요청(오류 리포트, 로그 업로드, 설문, 플러그인 추천 등)은 `-Dphantom.jetbrains.services=true`로 실행하지 않는 한 나가지 않는다. 업데이트와 플러그인 때문에 GitHub에는 접속하고, 사용자가 직접 요청하는 경우(JDK 다운로드, Grazie 언어 추가 등) 다른 곳에도 접속한다. 전체 목록은 [PRIVACY.ko.md](PRIVACY.ko.md)를 참고한다.
 
 ## FAQ
 
