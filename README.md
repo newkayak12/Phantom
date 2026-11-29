@@ -30,7 +30,7 @@ Phantom is an IDE for JVM backend development with Java, Kotlin, Spring Boot and
 - **About 3x faster to an open project.** 1.72 s against 5.14 s for another IDE on the same platform version.
 - **About 60% less memory.** 298 MB resident against 807 MB, with 47 plugins loaded instead of 162.
 - **Only the plugins you use.** Java, Kotlin, Gradle, Maven, Spring, JPA, HTTP requests and databases install when a project needs them.
-- **Quiet by default.** No usage statistics, no promotions, and automatic calls to JetBrains services stay off.
+- **Quiet by default.** No usage statistics, no promotions, and automatic calls to third-party services stay off.
 - **Updates from GitHub.** The IDE checks Phantom's GitHub releases; on macOS it replaces itself in place.
 
 | | Another IDE | Phantom |
@@ -103,15 +103,15 @@ Phantom Dark and Phantom Light are the default themes, with matching editor colo
 
 ### Backup and Sync
 
-Backup and Sync goes to a git repository you own. You name the repository; nothing goes to a JetBrains account.
+Backup and Sync goes to a git repository you own. You name the repository; nothing goes to a third-party account.
 
 ### GitHub login with gh
 
-GitHub login does not go through account.jetbrains.com. Phantom reuses `gh auth token` (the token login dialog has a From gh CLI button).
+GitHub login does not go through a third-party account service. Phantom reuses `gh auth token` (the token login dialog has a From gh CLI button).
 
 ## Privacy
 
-Phantom and its plugins collect nothing, and there is no Phantom server. Usage statistics stay off, and automatic requests to JetBrains services (error reports, log upload, surveys, plugin suggestions and others) stay off unless you start the IDE with `-Dphantom.jetbrains.services=true`. Phantom still connects to GitHub for updates and plugins, and to some other hosts when you ask for something (a JDK download, a Grazie language). The full list is in [PRIVACY.md](PRIVACY.md).
+Phantom and its plugins collect nothing, and there is no Phantom server. Usage statistics stay off, and automatic requests to third-party services (error reports, log upload, surveys, plugin suggestions and others) stay off unless you start the IDE with `-Dphantom.jetbrains.services=true`. Phantom still connects to GitHub for updates and plugins, and to some other hosts when you ask for something (a JDK download, a Grazie language). The full list is in [PRIVACY.md](PRIVACY.md).
 
 ## FAQ
 

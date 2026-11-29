@@ -53,14 +53,14 @@ Open this checkout's root as the existing project and use the shared **IDEA** ru
 
 - Plugins built in Phantom-plugins replace upstream plugins in the bundle. For those, editing this repository's `plugins/<name>` sources does not change the shipped app.
 - A plugin that keeps another plugin's id as an alias replaces it: with a Phantom-plugins build and the upstream original both installed, only the Phantom build loads.
-- The Marketplace listing leaves out plugins JetBrains publishes. Running from sources, internal mode or `-Dphantom.marketplace.showAll=true` shows them.
+- The Marketplace listing leaves out plugins published by the upstream vendor. Running from sources, internal mode or `-Dphantom.marketplace.showAll=true` shows them.
 - Docker, Kubernetes and database migrations have plugin projects in Phantom-plugins; see that repository for current coverage.
 
 ## Platform notes
 
 - Own identity: `Phantom.app`, bundle id `dev.phantom.idea`, URL scheme `phantom://`, settings folder `PhantomIDEA`.
 - The update check reads `updates.xml` from the latest Phantom GitHub release, without request parameters; `-Didea.updates.url` points it elsewhere.
-- Automatic JetBrains calls are gated behind `-Dphantom.jetbrains.services=true`. `-Dphantom.plugins.official=false` drops the Phantom plugin repository.
+- Automatic third-party calls are gated behind `-Dphantom.jetbrains.services=true`. `-Dphantom.plugins.official=false` drops the Phantom plugin repository.
 - The macOS app ships an AOT cache (JDK 25 `-XX:AOTCache`) recorded by a training run at build time, and a CDS archive for compact object headers in the bundled runtime.
 - A bare file type change no longer rescans the whole project, and a plugin update no longer re-checks every file on the next open.
 - Library text files are left out of the Find in Files index (trigram index 369 MB to 84 MB on the author's project).
