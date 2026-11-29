@@ -1,4 +1,3 @@
-<!-- synced-with: README.md @ docs/readme-landing -->
 <p align="center">
   <img src="https://raw.githubusercontent.com/newkayak12/phantom-libs/main/brand/phantom-black.png" alt="Phantom" width="180">
 </p>
@@ -9,170 +8,152 @@
 
 <p align="center">
   <a href="README.md">English</a> | 한국어<br>
-  <a href="#다운로드와-설치">다운로드</a> · <a href="#왜-phantom인가">왜 Phantom인가</a> · <a href="#스크린샷">스크린샷</a> · <a href="#성능">성능</a> · <a href="#기능-자세히">기능</a> · <a href="#플러그인">플러그인</a> · <a href="#소스에서-빌드">빌드</a> · <a href="#문서">문서</a>
+  <a href="#설치와-업데이트">다운로드</a> · <a href="#왜-phantom인가">왜 Phantom인가</a> · <a href="#스크린샷">스크린샷</a> · <a href="#기능">기능</a> · <a href="#faq">FAQ</a> · <a href="BUILDING.ko.md">빌드</a>
 </p>
 
 <p align="center">
   <a href="LICENSE.txt"><img alt="License: Apache 2.0" src="https://img.shields.io/badge/license-Apache%202.0-blue"></a>
-  <a href="https://github.com/newkayak12/Phantom/actions/workflows/phantom-quality.yml"><img alt="Quality CI" src="https://github.com/newkayak12/Phantom/actions/workflows/phantom-quality.yml/badge.svg?branch=main"></a>
-  <a href="https://github.com/newkayak12/Phantom/actions/workflows/phantom-analysis.yml"><img alt="Analysis workflow" src="https://github.com/newkayak12/Phantom/actions/workflows/phantom-analysis.yml/badge.svg?branch=main"></a>
-  <a href="https://app.codecov.io/gh/newkayak12/Phantom"><img alt="Codecov: quality tool coverage" src="https://codecov.io/gh/newkayak12/Phantom/branch/main/graph/badge.svg?flag=phantom-quality"></a>
-  <a href="https://sonarcloud.io/summary/new_code?id=newkayak12_Phantom"><img alt="SonarQube quality gate" src="https://sonarcloud.io/api/project_badges/measure?project=newkayak12_Phantom&amp;metric=alert_status&amp;token=6a41d7c304b7c2d65aa9bf426fb78d1bb9ce415f"></a>
-  <a href="#다운로드와-설치"><img alt="Platforms: macOS arm64, Windows x64" src="https://img.shields.io/badge/platforms-macOS%20arm64%20%7C%20Windows%20x64-lightgrey"></a>
+  <a href="https://github.com/newkayak12/Phantom/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/newkayak12/Phantom"></a>
+  <a href="#설치와-업데이트"><img alt="Platforms: macOS arm64, Windows x64" src="https://img.shields.io/badge/platforms-macOS%20arm64%20%7C%20Windows%20x64-lightgrey"></a>
 </p>
 
 <p align="center">
-  <img src=".github/assets/screenshots/editor-plugin-suggestion.png" alt="Phantom Dark 테마로 Spring PetClinic 예제를 열고 프로젝트에 맞는 플러그인을 제안하는 Phantom" width="900">
+  <img src=".github/assets/screenshots/editor-plugin-suggestion.png" alt="Phantom Dark 테마로 Spring PetClinic 샘플을 열고 프로젝트에 맞는 플러그인을 추천하는 화면" width="900">
 </p>
 
-> 이 문서는 [README.md](README.md)(영어)를 옮긴 것이다. 두 문서의 내용이 다르면 영어판이 기준이다.
-커버리지 배지는 저장소 품질 도구만 측정하며, IDE 전체 커버리지는 포함하지 않는다.
+Phantom은 Java, Kotlin, Spring Boot, JPA로 하는 JVM 백엔드 개발을 위한 IDE다. 코어는 특정 언어를 모르고, 프로젝트에 필요한 기능은 플러그인으로 들어온다. 플러그인은 프로젝트를 열 때 필요한 것만 추천한다.
 
 ## 왜 Phantom인가
 
-Phantom은 Java, Kotlin, Spring Boot, JPA로 하는 JVM 백엔드 개발을 위한 IDE다. 코어는 언어 중립이고, 프로젝트에 필요한 기능은 모두 플러그인으로 들어온다. 필요할 때 IDE가 먼저 제안한다.
+![타 IDE와 비교: 실행 1.72초 대 5.14초, RSS 298MB 대 807MB, 힙 120MB 대 257MB, 플러그인 47개 대 162개](.github/assets/benchmark.ko.svg)
 
-- **프로젝트가 열리기까지 약 3배 빠르다.** 같은 플랫폼 버전의 타 IDE가 5.14초 걸릴 때 1.72초([성능](#성능)).
-- **메모리는 약 60% 적게 쓴다.** 상주 메모리 298 MB 대 807 MB, 로드되는 플러그인은 162개 대신 47개.
-- **플러그인은 필요할 때만.** Java, Kotlin, Gradle, Maven, Spring, JPA, HTTP 요청, 데이터베이스 지원을 [Phantom-plugins](https://github.com/newkayak12/Phantom-plugins)에서 그때그때 설치한다.
-- **기본은 조용하게.** 사용 통계도 홍보도 없고, JetBrains 서비스로 가는 자동 요청은 직접 켜지 않는 한 꺼져 있다([PRIVACY.ko.md](PRIVACY.ko.md)).
-- **업데이트는 GitHub에서.** IDE가 Phantom의 GitHub 릴리스를 확인하고, macOS에서는 앱을 그 자리에서 바꾼다.
-
-## 스크린샷
-
-| 환영 화면 | Phantom 저장소의 플러그인 |
-|---|---|
-| ![Welcome to Phantom 화면](.github/assets/screenshots/welcome.png) | ![Settings, Plugins의 Marketplace 탭에 newkayak12/Phantom-plugins 저장소 목록](.github/assets/screenshots/settings-plugins.png) |
-
-위 편집기 스크린샷은 플러그인 제안을 보여 준다. 프로젝트를 열면 Phantom이 파일에 맞는 플러그인을 알려 주고(여기서는 `docker-compose.yml`을 보고 Docker), 클릭 한 번으로 설치한다. 스크린샷은 깨끗한 프로필에서 공개 예제 [spring-petclinic](https://github.com/spring-projects/spring-petclinic)으로 찍었다.
-
-## 성능
-
-![타 IDE와 비교: 프로젝트 열기 1.72초 대 5.14초, RSS 298 MB 대 807 MB, 힙 120 MB 대 257 MB, 플러그인 47 대 162](.github/assets/benchmark.ko.svg)
-
-같은 플랫폼 버전의 타 상용 IDE와 cold 시작을 비교했다. 프로젝트가 열릴 때까지 약 3배 빠르고 상주 메모리는 약 60% 적다. 한 기기에서 한 번씩 잰 값이며, 방법과 한계는 [PERFORMANCE.ko.md](PERFORMANCE.ko.md)에 있다.
+- **프로젝트가 열리기까지 약 3배 빠름.** 같은 플랫폼 버전의 타 IDE 5.14초, Phantom 1.72초
+- **메모리 약 60% 적게 사용.** 상주 메모리 807MB 대 298MB, 로드되는 플러그인 162개 대 47개
+- **쓰는 플러그인만 설치.** Java, Kotlin, Gradle, Maven, Spring, JPA, HTTP 요청, 데이터베이스는 프로젝트에 필요할 때 설치
+- **기본적으로 조용함.** 사용 통계와 홍보 없음, JetBrains 서비스로 가는 자동 호출은 꺼져 있음
+- **GitHub에서 업데이트.** Phantom GitHub 릴리스를 확인하고, macOS에서는 앱을 제자리에서 교체
 
 | | 타 IDE | Phantom |
 |---|---|---|
-| 프로젝트가 열릴 때까지 | 5.14초 | 1.72초 |
-| 상주 메모리 (RSS) | 807 MB | 298 MB |
-| GC 후 힙 | 257 MB | 120 MB |
-| 로드된 플러그인 | 162 | 47 |
+| 실행부터 프로젝트 열림까지 | 5.14초 | 1.72초 |
+| 상주 메모리(RSS) | 807MB | 298MB |
+| 강제 GC 후 힙 | 257MB | 120MB |
+| 로드된 플러그인 | 162개 | 47개 |
 | 인덱싱 | 4.8초 | 5.6초 |
 
-## 기능 자세히
+콜드 스타트를 한 대의 머신에서 한 번씩 잰 값이다. 인덱싱은 Phantom이 더 느리다. 측정 방법과 한계는 [PERFORMANCE.ko.md](PERFORMANCE.ko.md)에 정리되어 있다.
 
-모든 항목은 커밋으로 확인할 수 있다. 파일 단위 내용은 [CHANGELOG.md](CHANGELOG.md)에 있다.
+## 스크린샷
 
-### 가벼운 코어와 프라이버시
+| 시작 화면 | Phantom 저장소의 플러그인 |
+|---|---|
+| ![Welcome to Phantom 화면](.github/assets/screenshots/welcome.png) | ![Settings의 Plugins, Marketplace 탭에 newkayak12/Phantom-plugins 저장소가 보이는 화면](.github/assets/screenshots/settings-plugins.png) |
 
-- 유료판 홍보를 뺐다: Java·GitHub·Kotlin 프로모 모듈, 환영 화면의 TechInsights 배너, YAML의 "Try" 유도.
-- Toolbox App 연동, 터미널의 Junie 에이전트, Help 메뉴의 JetBrains 링크, "Report to JetBrains" 오류 전송이 없다.
-- JetBrains 자동 호출(깨진 플러그인 목록, 플러그인 추천, Grazie Cloud, 완성 로그, 설문, 피드백 양식, 로그 업로드)은 `-Dphantom.jetbrains.services=true`를 주지 않으면 꺼져 있다.
-- 진단 파일은 기본으로 쓰지 않는다: OpenTelemetry 지표 CSV(4일에 약 116 MB), 인덱싱·스토리지 보고서.
-- 이 변경 일부는 번들이 이제 Phantom-plugins 빌드로 가져오는 플러그인의 이 리포지토리 소스에 있다(GitHub 로그인, Grazie Cloud, 터미널 Junie 에이전트, YAML "Try" 유도, ShellCheck 다운로드). 그 빌드에 이 변경이 들어 있는지는 확인하지 않았다.
+맨 위의 편집기 스크린샷은 플러그인 추천 화면이다. 프로젝트를 열면 파일을 바탕으로 필요한 플러그인을 알려 주고(여기서는 `docker-compose.yml` 때문에 Docker), 클릭 한 번으로 설치한다. 스크린샷은 새 프로필에서 공개 샘플 [spring-petclinic](https://github.com/spring-projects/spring-petclinic)을 열어 찍었다.
 
-**여전히 네트워크에 접속하는 것.** Marketplace 탭 탐색(plugins.jetbrains.com)은 일부러 남겼고, Phantom 자체 플러그인 저장소는 GitHub에서 읽는다(`-Dphantom.plugins.official=false`로 뺄 수 있다). Grazie 언어 파일, JBR 런타임 목록, Git 설치 목록은 아직 JetBrains에서 받지만, 사용자가 그 다운로드를 고를 때만이다(Grazie 언어 추가, Choose Boot Java Runtime 열기, Windows에서 Git이 없을 때 Download and Install. macOS에서는 Git 설치 목록을 받는 경로가 없다). 사용 통계는 켤 수 없다. Phantom에는 사용 통계 동의 항목이 없어 동의할 것이 없고 업로더는 보내지 않는다. 밖으로 나가는 연결 전체는 [PRIVACY.ko.md](PRIVACY.ko.md)에 있다. 프레임워크 라이브러리 버전 목록과 Windows의 Git 업데이트 확인은 이제 플래그를 주지 않으면 JetBrains로 나가지 않는다. 이 변경은 소스에만 들어갔고 아직 빌드하거나 테스트하지 않았다. 피드백 양식과 Tips of the Day의 좋아요/싫어요는 더는 빈틈으로 치지 않는다. 양식은 플래그를 주지 않으면 아무것도 보내지 않고, 좋아요/싫어요 줄은 기본으로 숨겨진다. 이 변경은 소스에 들어갔지만(커밋 `6e71ed80c4`) 아직 빌드하거나 테스트하지 않았다.
+## 설치와 업데이트
 
-### 필요할 때 설치하는 플러그인
-
-- Support for Java, Kotlin, Gradle, Apache Maven은 번들하지 않는다. 프로젝트에 필요하면 IDE가 한 번 설치를 제안한다.
-- GitHub 리포지토리(`owner/repo`)를 플러그인 저장소로 쓴다. [Phantom-plugins](https://github.com/newkayak12/Phantom-plugins)는 항상 등록되어 있다.
-- TextMate와 Images 등 업스트림 플러그인은 Phantom-plugins 빌드로 교체한다. Support for Kotlin과 Support for Apache Maven은 릴리스마다 Phantom 플러그인 저장소에 따로 게시한다. 업스트림 병합을 위해 원본 소스는 보존한다.
-- 다른 플러그인의 ID를 별칭으로 가진 플러그인이 그 플러그인을 대체한다. Phantom-plugins 판과 업스트림 원본이 함께 설치되면 Phantom 판만 로드된다. 전에는 ID 충돌로 둘 다 빠졌다(커밋 `04dba66c3a`).
-- Marketplace 목록은 JetBrains가 게시한 플러그인을 보여 주지 않는다(Phantom이 유지하는 것은 자체 판을 둔다). 소스 실행, internal 모드, `-Dphantom.marketplace.showAll=true`이면 보인다.
-
-### 자체 업데이트
-
-- 업데이트 확인은 최신 Phantom GitHub 릴리스의 `updates.xml`을 요청 파라미터 없이 읽는다. JetBrains 업데이트 피드는 쓰지 않는다(`-Didea.updates.url`로 다른 곳을 가리킬 수 있다).
-- macOS(Apple Silicon, 앱 폴더에 쓰기 가능)에서는 업데이트 창에 Update and Restart가 나온다. IDE가 릴리스 DMG를 받아 GitHub가 적은 sha256과 맞춰 보고, IDE가 종료되면 스크립트가 앱 번들을 바꾼 뒤 다시 연다. 실패하면 기존 앱이 그대로 남는다. Windows에서는 업데이트 창이 릴리스 페이지를 연다.
-
-### 테마와 기본 UI
-
-- 고유 정체성: `Phantom.app`, 번들 ID `dev.phantom.idea`, URL 스킴 `phantom://`, 설정 폴더 `PhantomIDEA`.
-- Phantom Dark, Phantom Light 테마와 그에 맞는 편집기 색 구성.
-- Backup and Sync를 내 git 저장소로 한다. GitHub 로그인은 account.jetbrains.com 대신 `gh auth token`을 쓴다.
-- Download JDK 목록은 foojay Disco API에서 받는다.
-
-### 플랫폼 튜닝: 시작, AOT, 메모리
-
-- 아직 배포 전: macOS 앱에 빌드 때 학습 실행으로 기록한 AOT 캐시(JDK 25 `-XX:AOTCache`)와, 번들 런타임의 compact object headers용 CDS 아카이브를 넣는다.
-- 아무것도 바꾸지 않는 파일 타입 변경이 더는 프로젝트 전체를 다시 스캔하지 않는다(수정 커밋 `46482b0bf1`은 Atom Material Icons가 시작할 때마다 일으킨 것으로 적고, 벤치마크 기록은 이 귀속을 추정으로 표시한다).
-- 플러그인을 업데이트해도 다음에 열 때 모든 파일을 다시 검사하지 않는다(이전에는 345k 파일, 약 2.3초, CPU 20초).
-- 라이브러리 안 텍스트 파일을 Find in Files 인덱스에서 뺐다. 작성자 프로젝트에서 trigram 인덱스 369 MB → 84 MB, 전체 인덱스 1.2 GB → 916 MB.
-- 힙과 파일 페이지 캐시 크기는 기기 RAM에 맞춰 정한다.
-- 비 JetBrains 벤더에서 동의 설정 페이지가 깨지던 문제를 고쳤다. Gradle은 지원되는 등록 JDK로 대신 실행한다.
-
-## 다운로드와 설치
-
-빌드는 [GitHub Releases](https://github.com/newkayak12/Phantom/releases)에 `v<YY>.<MM>.<DD>.<N>` 태그로 올라간다. Intel Mac과 Linux 빌드는 없다.
+[GitHub Releases](https://github.com/newkayak12/Phantom/releases/latest)에서 받는다. Intel Mac, Linux 빌드는 없다.
 
 | 플랫폼 | 파일 |
 |---|---|
 | macOS, Apple Silicon | `phantom-<YYMMDD>.<N>-aarch64.dmg` |
 | Windows x64 | `phantom-<YYMMDD>.<N>.exe`(설치 프로그램) 또는 `.win.zip` |
+
 > [!WARNING]
-> 공인된 기관의 서명이 없다. macOS 앱은 ad-hoc 서명만 되어 있고 공증(notarization)을 받지 않아서, 브라우저로 받은 DMG는 Gatekeeper가 막는다. Windows 파일은 서명하지 않았으므로 Windows가 알 수 없는 게시자라고 경고할 수 있다.
+> 공인 인증서로 서명하지 않은 빌드다. macOS 앱은 공증(notarize)을 받지 않아 브라우저로 받은 DMG를 Gatekeeper가 막고, Windows는 알 수 없는 게시자 경고를 띄울 수 있다. 해결 방법은 [FAQ](#faq)를 참고한다.
 
-macOS에서는 클론한 리포지토리에서 `./phantom-install.sh --release [tag]`를 실행하면 DMG를 curl로 받고(격리 플래그가 붙지 않는다) `/Applications/Phantom.app`을 교체한 뒤 다시 띄운다. `gh auth login` 또는 `GH_TOKEN`이 필요하다. ad-hoc 서명은 빌드마다 바뀌어 설치할 때마다 macOS가 개인정보 권한을 다시 물을 것이므로, 이 스크립트는 앱을 로컬 자체 서명 인증서(Apple 인증서가 아니고 Apple 계정도 필요 없다)로 다시 서명하고, 처음에는 그 인증서를 전용 키체인에 만든다(`./phantom-sign.sh --setup`으로 직접 만들 수 있고, `PHANTOM_SIGN_SETUP=0`이면 건너뛴다).
+**macOS:** DMG를 열고 Phantom을 Applications로 옮깁니다. 이 저장소를 클론해 둔 경우 `./phantom-install.sh --release`로 최신 DMG를 격리 표시 없이 받아 `/Applications/Phantom.app`을 바꾸고 다시 실행할 수 있습니다(`gh auth login` 또는 `GH_TOKEN` 필요).
 
-IDE는 최신 GitHub 릴리스에서 새 빌드를 확인한다([자체 업데이트](#자체-업데이트) 참고). Windows에서는 새 릴리스를 직접 설치한다. 첫 실행 때 설치된 JetBrains IDE의 설정을 가져올 수 있다.
+**Windows:** 설치 프로그램을 실행하거나 zip을 풉니다.
 
-## 플러그인
+**업데이트.** Phantom은 최신 GitHub 릴리스에 새 빌드가 있는지 확인한다. macOS에서는 업데이트 창에 Update and Restart가 나온다. DMG를 받아 GitHub에 올라간 sha256과 비교하고, IDE가 종료된 뒤 앱을 바꾼다. 중간에 실패하는 경우 기존 앱이 그대로 남는다. Windows에서는 업데이트 창이 릴리스 페이지를 열어 주고, 새 버전은 직접 설치해야 한다.
 
-백엔드 기능은 별도 리포지토리 [newkayak12/Phantom-plugins](https://github.com/newkayak12/Phantom-plugins)에 있고, 모든 Phantom 빌드가 이곳을 플러그인 저장소로 등록한다. 프로젝트가 해당 라이브러리를 쓰면 IDE가 플러그인 설치를 한 번 제안한다. Settings | Plugins에서 직접 설치해도 된다. 번들 플러그인 버전은 `build/phantom-plugins-bundle.txt`에 기록한다.
+## 처음 실행
 
-| 번들, 이 리포지토리에서 빌드 | 번들, Phantom-plugins에서 빌드 | Phantom-plugins에서 필요할 때 설치 |
-|---|---|---|
-| GitHub 플러그인 저장소 지원(코어) | `toml`, `yaml`, `sh`(Shell Script), `markdown`, `textmate`, `mermaid` | Support for Java: Java 언어 플러그인. 이 리포지토리에서 빌드하고 Phantom-plugins로 배포 |
-| | `copyright`, `editorconfig`, `htmltools` | Support for Kotlin: Kotlin 언어 플러그인. 이 리포지토리의 릴리스마다 빌드 |
-| | `grammar`, `terminal`, `github` | Support for Gradle, Support for Gradle (Java), `gradle-dsl` |
-| | `properties`, `repository-search`, `json` | Support for Apache Maven. 이 리포지토리의 릴리스마다 빌드 |
-| | `groovy-scripting`, `groovy-live-templates`, `images` | `lombok`, `decompiler`, `coverage`, `testng`, `java-i18n`, `junit`, `groovy`(Java나 Gradle이 필요) |
-| | `grid`, `git`, `theme`, `sync` | `spring`: 빈, 주입 위치 이동, 자동 주입 검사 |
-| | `navbar`, `recentfiles`, `serviceview`, `endpoints` | `spring-boot`: `application.yml`/`.properties` 완성과 문서 |
-| | | `jpa`: `@Query` 안의 JPQL, 파생 쿼리 검사 |
-| | | `db`: JDBC 데이터 소스, SQL 콘솔, 스키마 트리 |
-| | | `http-client`: `.http` 요청 파일 |
-| | | `workspaces`, `tabs`, Phantom Icon Pack |
-| | | `bytecode`, `webp`, `modal-commit`(번들에서 뺀 업스트림 플러그인을 대체) |
+1. 프로젝트 폴더를 엽니다. 처음에는 언어 플러그인이 하나도 없습니다.
+2. 프로젝트에 필요한 플러그인(Java, Kotlin, Gradle, Maven, Spring 등)을 추천합니다. 알림에서 바로 설치하거나 나중에 Settings | Plugins에서 설치합니다.
+3. 설정은 `PhantomIDEA` 폴더에 저장되어 Phantom 버전이 바뀌어도 그대로 이어집니다.
 
-Docker, Kubernetes와 데이터베이스 마이그레이션은 [Phantom-plugins](https://github.com/newkayak12/Phantom-plugins)에 플러그인 프로젝트와 마켓플레이스 항목이 있다. 현재 기능 범위는 그 저장소에서 확인한다.
+## 기능
+
+### 고스트 모드
+
+AI 에이전트가 코드를 고치는 동안 쓰는 스위치다. 켜면 색칠, 문법 오류, 자동 완성, 이동은 그대로 두고 인스펙션과 백그라운드 분석을 멈춘다. Code Vision, 인레이 힌트, VCS 주석 미리 불러오기도 끈다. 끄면 강조 수준을 이전 값으로 되돌린다. View 메뉴, 메인 툴바의 고스트 버튼, 상태 표시줄 위젯, 편집기 배너(Turn off)에서 켜고 끈다. 기본값은 꺼짐이다(레지스트리 `phantom.ghost`).
+
+### 필요할 때 설치하는 플러그인
+
+백엔드 기능은 별도 저장소 [Phantom-plugins](https://github.com/newkayak12/Phantom-plugins)에 있고, 모든 Phantom 빌드가 이 저장소를 플러그인 저장소로 등록해 둔다. 프로젝트에 필요한 경우 한 번만 추천하고, 지금 IDE와 호환되는 최신 릴리스를 보여 준다.
+
+| 플러그인 | 내용 |
+|---|---|
+| Support for Java, Kotlin, Gradle, Apache Maven | 언어와 빌드 도구 지원 |
+| `spring` | Bean, 주입 지점 이동, autowiring 검사 |
+| `spring-boot` | `application.yml`/`.properties` 자동 완성과 문서 |
+| `jpa` | `@Query`의 JPQL, 파생 쿼리 검사 |
+| `db` | JDBC 데이터 소스, SQL 콘솔, 스키마 트리 |
+| `http-client` | `.http` 요청 파일 |
+| `lombok`, `decompiler`, `coverage`, `junit`, `testng` | Java 도구 |
+
+GitHub 저장소(`owner/repo`)라면 어떤 것이든 플러그인 저장소로 추가할 수 있다. 비공개 저장소는 토큰(`GH_TOKEN`, `GITHUB_TOKEN`, `gh auth token`)으로 읽는다.
+
+### 테마
+
+기본 테마는 Phantom Dark와 Phantom Light이고, 각각에 맞는 에디터 색 구성표가 같이 들어 있다.
+
+### Backup and Sync
+
+Backup and Sync는 사용자가 가진 git 저장소로 백업한다. 저장소 이름만 지정하면 되고, JetBrains 계정으로는 아무것도 보내지 않는다.
+
+### gh로 GitHub 로그인
+
+GitHub 로그인은 account.jetbrains.com을 거치지 않는다. `gh auth token`을 그대로 쓴다(토큰 로그인 창의 From gh CLI 버튼).
+
+## 개인정보
+
+Phantom과 플러그인은 아무것도 수집하지 않고, Phantom 서버도 없다. 사용 통계는 꺼져 있고, JetBrains 서비스로 가는 자동 요청(오류 리포트, 로그 업로드, 설문, 플러그인 추천 등)은 `-Dphantom.jetbrains.services=true`로 실행하지 않는 한 나가지 않는다. 업데이트와 플러그인 때문에 GitHub에는 접속하고, 사용자가 직접 요청하는 경우(JDK 다운로드, Grazie 언어 추가 등) 다른 곳에도 접속한다. 전체 목록은 [PRIVACY.ko.md](PRIVACY.ko.md)를 참고한다.
+
+## FAQ
+
+**macOS에서 "열 수 없습니다" 또는 "손상되었습니다"라고 나오는 경우**
+
+공증을 받지 않은 앱이라 생기는 문제다. Applications로 옮긴 뒤 아래와 같이 격리 표시를 지웁니다.
+
+```bash
+xattr -dr com.apple.quarantine /Applications/Phantom.app
+```
+
+또는 시스템 설정 | 개인정보 보호 및 보안에서 "그래도 열기"를 누릅니다. `phantom-install.sh --release`로 설치하면 처음부터 격리 표시가 붙지 않는다.
+
+**Windows에서 알 수 없는 게시자 경고가 나오는 경우**
+
+서명하지 않은 파일이라 그렇다. SmartScreen 창에서 "추가 정보"를 누르고 "실행"을 누릅니다.
+
+**플러그인 설치가 실패하는 경우**
+
+플러그인은 GitHub 릴리스에서 받기 때문에 github.com에 접속되는지 먼저 확인합니다. Settings | Plugins에 Phantom-plugins 저장소가 있는지 보고, 설치 후에는 IDE를 다시 시작합니다. 그래도 안 되면 아래의 로그를 이슈에 첨부합니다.
+
+**다른 IDE의 설정을 가져올 수 있나요?**
+
+기존 IDE에서 설정을 zip으로 내보낸 뒤 Phantom에서 File | Manage IDE Settings | Import Settings로 가져옵니다. 첫 실행 가져오기 마법사는 들어 있지 않다. 이전 Phantom 버전의 설정은 자동으로 이어진다.
+
+**로그는 어디에 있나요?**
+
+Help | Show Log in Finder(Windows는 Explorer)로 폴더를 열 수 있다. 보통 macOS는 `~/Library/Logs/Phantom/PhantomIDEA`, Windows는 `%LOCALAPPDATA%\Phantom\PhantomIDEA\log`이고 파일 이름은 `idea.log`다.
+
+**문제는 어떻게 알리나요?**
+
+[GitHub Issues](https://github.com/newkayak12/Phantom/issues)에 이슈를 남깁니다. Phantom 버전(Help | About), OS, 재현 순서, `idea.log`를 같이 적어 주시면 됩니다.
 
 ## 소스에서 빌드
 
-Apple Silicon macOS, 16 GB 이상 RAM, 첫 빌드용 여유 디스크 약 120 GB가 필요하다.
-
-```bash
-git clone git@github.com:newkayak12/Phantom.git phantom-idea && cd phantom-idea
-# Android modules are still referenced by the build graph; fetch the matching tag
-git clone --depth 1 --branch idea/262.10968.63 https://github.com/JetBrains/android.git android
-# Bundled plugins are downloaded from the phantom-libs release in build/phantom-plugins-bundle.txt
-# (PHANTOM_PLUGINS_REPO=<Phantom-plugins checkout> builds them from source instead)
-./phantom-build.sh   # PHANTOM_WINDOWS=0 skips the Windows build, PHANTOM_MACOS=0 the macOS one
-```
-
-`phantom-build.sh`는 phantom-libs에서 지정된 버전의 플러그인 ZIP을 받는다. `PHANTOM_PLUGINS_REPO`를 지정하면 해당 체크아웃에서 빌드한다. 첫 빌드는 약 2시간, 이후 빌드는 몇 분 걸린다. 결과물은 `out/phantom-idea/artifacts/`에 생긴다. 번들하지 않는 Kotlin·Maven 플러그인은 `PHANTOM_PUBLISH_PLUGINS=1`(phantom-release.sh가 켬)일 때만 그 안의 `*-plugins/` 폴더에 zip으로 생기고, 그 밖의 빌드는 두 플러그인의 타깃 약 190개를 건너뛴다. 빌드는 더는 추적 파일을 고치지 않는다. `phantom-build.sh`가 표시 버전을 `-Dphantom.version.major`, `-Dphantom.version.minor`로 넘기고, 추적 중인 `IdeaApplicationInfo.xml`에는 자리표시자(`0` / `0.0`)가 남는다. 그래서 소스에서 실행한 IDE나 `installers.cmd`를 직접 실행한 결과는 버전 0.0으로 보인다. 이 변경(커밋 `048852ca23`)은 아직 빌드하거나 테스트하지 않았다.
-
-버전 체계: 표시 버전 `YY.MM.DD`, 빌드 번호 `PH-<YYMMDD>.<N>`, 그리고 플랫폼 262용 플러그인이 계속 로드되도록 남긴 내부 플랫폼 빌드 `262.<YYMMDD>`.
-
-플랫폼을 수정하거나 디버그하려면 체크아웃 루트를 기존 프로젝트로 열고 공유 실행 구성 **IDEA**를 쓴다. 프로젝트 SDK는 `jbr-25`(JDK 25)다. 소스 실행과 배포 빌드가 서로 다른 플러그인을 로드할 수 있으므로, 대체 플러그인의 변경을 검증하기 전에 어느 쪽을 실행 중인지 확인한다. 현재 번들 구성은 Phantom-plugins에서 플러그인 26개를 가져온다.
-
-## 문서
-
-- [CHANGELOG.md](CHANGELOG.md): 릴리스별 변경
-- [PRIVACY.ko.md](PRIVACY.ko.md): Phantom이 수집하는 것(없음)과 접속하는 곳
-- [PERFORMANCE.ko.md](PERFORMANCE.ko.md): 타 IDE 대비 시작 시간과 메모리
+Apple Silicon macOS에서 빌드한다. 준비물, 빌드 순서, 코드 작업 관련 내용은 [BUILDING.ko.md](BUILDING.ko.md)에 정리되어 있다. 릴리스별 변경 사항은 [CHANGELOG.md](CHANGELOG.md)에 있다.
 
 ## 업스트림과 상표
 
 > Phantom는 JetBrains와 제휴하지 않았으며 JetBrains의 보증을 받지 않았다. IntelliJ와 IntelliJ IDEA는 JetBrains s.r.o.의 상표다.
 
 [JetBrains/intellij-community](https://github.com/JetBrains/intellij-community) 태그 `idea/262.10968.63`을 기준으로 한다. 첫 커밋은 업스트림 트리(업스트림 README와 히스토리는 빠짐)이고, Phantom 변경은 그 뒤부터다.
-
-## 기여
-
-한 개발자의 Kotlin·Spring 백엔드 작업에 맞춘 개인 포크다. 문제는 이 리포지토리의 GitHub Issues에 남긴다. [Phantom quality](.github/workflows/phantom-quality.yml)는 CI에서 저장소 스크립트와 워크플로를 검사한다. 관련 IDE 테스트는 로컬에서 `./tests.cmd`로 실행한다.
 
 ## 라이선스
 
