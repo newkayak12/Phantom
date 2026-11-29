@@ -8,49 +8,32 @@
 
 <p align="center">
   English | <a href="README.ko.md">한국어</a><br>
-  <a href="#download-and-install">Download</a> · <a href="#why-phantom">Why Phantom</a> · <a href="#screenshots">Screenshots</a> · <a href="#performance">Performance</a> · <a href="#features-in-detail">Features</a> · <a href="#plugins">Plugins</a> · <a href="#build-from-source">Build</a> · <a href="#docs">Docs</a>
+  <a href="#install-and-update">Download</a> · <a href="#why-phantom">Why Phantom</a> · <a href="#screenshots">Screenshots</a> · <a href="#features">Features</a> · <a href="#faq">FAQ</a> · <a href="BUILDING.md">Build</a>
 </p>
 
 <p align="center">
   <a href="LICENSE.txt"><img alt="License: Apache 2.0" src="https://img.shields.io/badge/license-Apache%202.0-blue"></a>
-  <a href="https://github.com/newkayak12/Phantom/actions/workflows/phantom-quality.yml"><img alt="Quality CI" src="https://github.com/newkayak12/Phantom/actions/workflows/phantom-quality.yml/badge.svg?branch=main"></a>
-  <a href="https://github.com/newkayak12/Phantom/actions/workflows/phantom-analysis.yml"><img alt="Analysis workflow" src="https://github.com/newkayak12/Phantom/actions/workflows/phantom-analysis.yml/badge.svg?branch=main"></a>
-  <a href="https://app.codecov.io/gh/newkayak12/Phantom"><img alt="Codecov: quality tool coverage" src="https://codecov.io/gh/newkayak12/Phantom/branch/main/graph/badge.svg?flag=phantom-quality"></a>
-  <a href="https://sonarcloud.io/summary/new_code?id=newkayak12_Phantom"><img alt="SonarQube quality gate" src="https://sonarcloud.io/api/project_badges/measure?project=newkayak12_Phantom&amp;metric=alert_status&amp;token=6a41d7c304b7c2d65aa9bf426fb78d1bb9ce415f"></a>
-  <a href="#download-and-install"><img alt="Platforms: macOS arm64, Windows x64" src="https://img.shields.io/badge/platforms-macOS%20arm64%20%7C%20Windows%20x64-lightgrey"></a>
+  <a href="https://github.com/newkayak12/Phantom/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/newkayak12/Phantom"></a>
+  <a href="#install-and-update"><img alt="Platforms: macOS arm64, Windows x64" src="https://img.shields.io/badge/platforms-macOS%20arm64%20%7C%20Windows%20x64-lightgrey"></a>
 </p>
 
 <p align="center">
   <img src=".github/assets/screenshots/editor-plugin-suggestion.png" alt="Phantom with the Spring PetClinic sample open in the Phantom Dark theme, suggesting plugins for the project" width="900">
 </p>
 
-Coverage: repository quality tool only; IDE coverage is not measured.
+Phantom is an IDE for JVM backend development with Java, Kotlin, Spring Boot and JPA. The core knows no language; what a project needs comes as a plugin, suggested when the project asks for it.
 
 ## Why Phantom
 
-Phantom is an IDE for JVM backend development with Java, Kotlin, Spring Boot and JPA. The core is language-neutral; everything a project needs comes as a plugin, suggested when the project asks for it.
-
-- **About 3x faster to an open project.** 1.72 s against 5.14 s for another IDE on the same platform version ([Performance](#performance)).
-- **About 60% less memory.** 298 MB resident against 807 MB, with 47 plugins loaded instead of 162.
-- **Plugins on demand.** Java, Kotlin, Gradle, Maven, Spring, JPA, HTTP requests and databases install from [Phantom-plugins](https://github.com/newkayak12/Phantom-plugins) when you need them.
-- **Quiet by default.** No usage statistics, no promotions, and automatic JetBrains service requests stay off unless you turn them on ([PRIVACY.md](PRIVACY.md)).
-- **Updates from GitHub.** The IDE checks Phantom's GitHub releases and on macOS replaces itself in place.
-
-## Screenshots
-
-| Welcome screen | Plugins from the Phantom repository |
-|---|---|
-| ![Welcome to Phantom screen](.github/assets/screenshots/welcome.png) | ![Settings, Plugins, Marketplace tab listing the newkayak12/Phantom-plugins repository](.github/assets/screenshots/settings-plugins.png) |
-
-The editor screenshot above shows the plugin suggestion: on opening a project, Phantom names the plugins its files call for (here Docker for `docker-compose.yml`) and installs them with one click. Screenshots are from a clean profile with the public [spring-petclinic](https://github.com/spring-projects/spring-petclinic) sample.
-
-## Performance
-
 ![Phantom against another IDE: launch 1.72 s vs 5.14 s, RSS 298 MB vs 807 MB, heap 120 MB vs 257 MB, plugins 47 vs 162](.github/assets/benchmark.svg)
 
-Cold start on the same platform version as another commercial IDE: about 3x faster to an open project and about 60% less resident memory. Single runs on one machine; method and caveats in [PERFORMANCE.md](PERFORMANCE.md).
+- **About 3x faster to an open project.** 1.72 s against 5.14 s for another IDE on the same platform version.
+- **About 60% less memory.** 298 MB resident against 807 MB, with 47 plugins loaded instead of 162.
+- **Only the plugins you use.** Java, Kotlin, Gradle, Maven, Spring, JPA, HTTP requests and databases install when a project needs them.
+- **Quiet by default.** No usage statistics, no promotions, and automatic calls to JetBrains services stay off.
+- **Updates from GitHub.** The IDE checks Phantom's GitHub releases; on macOS it replaces itself in place.
 
-| | Other IDE | Phantom |
+| | Another IDE | Phantom |
 |---|---|---|
 | Launch to project opened | 5.14 s | 1.72 s |
 | Resident memory (RSS) | 807 MB | 298 MB |
@@ -58,52 +41,19 @@ Cold start on the same platform version as another commercial IDE: about 3x fast
 | Plugins loaded | 162 | 47 |
 | Indexing | 4.8 s | 5.6 s |
 
-## Features in detail
+Cold start, single runs on one machine. Indexing is slower in Phantom. Method and caveats are in [PERFORMANCE.md](PERFORMANCE.md).
 
-Each line is backed by a commit; file-level detail is in [CHANGELOG.md](CHANGELOG.md).
+## Screenshots
 
-### Lean core and privacy
+| Welcome screen | Plugins from the Phantom repository |
+|---|---|
+| ![Welcome to Phantom screen](.github/assets/screenshots/welcome.png) | ![Settings, Plugins, Marketplace tab listing the newkayak12/Phantom-plugins repository](.github/assets/screenshots/settings-plugins.png) |
 
-- Paid-edition promotions are gone: the Java, GitHub and Kotlin promo modules, the TechInsights welcome banner, YAML "Try" upsell.
-- No Toolbox App integration, no Junie terminal agent, no JetBrains links in the Help menu, no "Report to JetBrains" error submission.
-- Automatic JetBrains calls (broken-plugin list, plugin suggestions, Grazie Cloud, completion logs, surveys, feedback forms, log upload) stay off unless `-Dphantom.jetbrains.services=true`.
-- Diagnostic files off by default: OpenTelemetry metrics CSV (about 116 MB in 4 days), indexing and storage reports.
-- Some of these changes live in this repository's sources of plugins that the bundle now takes from Phantom-plugins builds (GitHub login, Grazie Cloud, the Junie terminal agent, YAML "Try" upsell, the ShellCheck download). Whether those builds carry them was not checked.
+The editor screenshot at the top shows the plugin suggestion: on opening a project, Phantom names the plugins its files call for (here Docker for `docker-compose.yml`) and installs them with one click. Screenshots are from a clean profile with the public [spring-petclinic](https://github.com/spring-projects/spring-petclinic) sample.
 
-**What still talks to the network.** Browsing the Marketplace tab (plugins.jetbrains.com) works by design, and Phantom's own plugin repository is read from GitHub (`-Dphantom.plugins.official=false` drops it). Grazie language files, the JBR runtime list and the Git installer list still come from JetBrains, but only when you ask for that download (adding a Grazie language, opening Choose Boot Java Runtime, Download and Install for a missing Git on Windows; on macOS nothing fetches the Git installer list). Usage statistics cannot be turned on: Phantom ships no usage-statistics consent, so there is nothing to accept and the uploader never sends. The full list of outbound connections is in [PRIVACY.md](PRIVACY.md). The framework library version list and the Windows Git update check now stay off JetBrains unless the flag is set; that change is in the source but has not been built or tested yet. Feedback forms and Tips of the Day like/dislike no longer count as gaps: the forms send nothing unless the flag is set, and the like/dislike row is hidden by default. That change is in the source (commit `6e71ed80c4`) but has not been built or tested yet.
+## Install and update
 
-### Plugins on demand
-
-- Support for Java, Kotlin, Gradle and Apache Maven are not bundled; the IDE suggests them once when a project needs them.
-- Plugin repositories from GitHub repos (`owner/repo`), with [Phantom-plugins](https://github.com/newkayak12/Phantom-plugins) always registered.
-- Phantom replaces upstream plugins such as TextMate and Images with Phantom-plugins builds. Each release publishes Support for Kotlin and Support for Apache Maven separately to the Phantom plugin store. Upstream sources stay available for merges.
-- A plugin that keeps another plugin's id as an alias now replaces it: with a Phantom-plugins build and the upstream original both installed, only the Phantom build loads, where the id conflict used to leave both out (commit `04dba66c3a`).
-- The Marketplace listing leaves out plugins JetBrains publishes (Phantom ships its own versions of the ones it keeps); running from sources, internal mode or `-Dphantom.marketplace.showAll=true` shows them.
-
-### Self-update
-
-- The update check reads `updates.xml` from the latest Phantom GitHub release, without request parameters; the JetBrains update feed is not used (`-Didea.updates.url` points it elsewhere).
-- On macOS (Apple Silicon, app folder writable) the update dialog offers Update and Restart: the IDE downloads the release DMG, checks its sha256 against the digest GitHub lists, and after the IDE quits a script swaps the app bundle and opens it again; on any failure the old app stays. On Windows the dialog opens the release page.
-
-### Themes and UI defaults
-
-- Own identity: `Phantom.app`, bundle id `dev.phantom.idea`, URL scheme `phantom://`, settings folder `PhantomIDEA`.
-- Phantom Dark and Phantom Light themes with matching editor color schemes.
-- Backup and Sync to your own git repository; GitHub login through `gh auth token` instead of account.jetbrains.com.
-- Download JDK lists JDKs from the foojay Disco API.
-
-### Platform tuning: startup, AOT and memory
-
-- Not yet released: the macOS app ships an AOT cache (JDK 25 `-XX:AOTCache`) recorded by a training run at build time, and a CDS archive for compact object headers in the bundled runtime.
-- A bare file type change no longer rescans the whole project (the fix commit `46482b0bf1` names Atom Material Icons as the trigger on every start; the benchmark record marks that attribution as inferred).
-- A plugin update no longer re-checks every file on the next open (345k files, about 2.3 s and 20 s of CPU before).
-- Library text files left out of the Find in Files index: trigram index 369 MB → 84 MB, all indexes 1.2 GB → 916 MB on the author's project.
-- Heap and file page cache are sized to the machine's RAM.
-- The consent settings page no longer crashes for a non-JetBrains vendor; Gradle falls back to a supported registered JDK.
-
-## Download and install
-
-Builds are on [GitHub Releases](https://github.com/newkayak12/Phantom/releases), tagged `v<YY>.<MM>.<DD>.<N>`. There are no Intel Mac or Linux builds.
+Download from [GitHub Releases](https://github.com/newkayak12/Phantom/releases/latest). There are no Intel Mac or Linux builds.
 
 | Platform | File |
 |---|---|
@@ -111,65 +61,93 @@ Builds are on [GitHub Releases](https://github.com/newkayak12/Phantom/releases),
 | Windows x64 | `phantom-<YYMMDD>.<N>.exe` (installer) or `.win.zip` |
 
 > [!WARNING]
-> Builds are not signed by a recognized authority. The macOS app is ad-hoc signed and not notarized, so Gatekeeper blocks a DMG downloaded in a browser. The Windows files are unsigned, so Windows may warn about an unknown publisher.
-On macOS, `./phantom-install.sh --release [tag]` from a clone downloads the DMG with curl (no quarantine flag), replaces `/Applications/Phantom.app` and restarts it; it needs `gh auth login` or `GH_TOKEN`. The ad-hoc signature changes with every build, so macOS would ask for privacy permissions again after each install; to avoid that, the script re-signs the app with a local self-signed certificate (not an Apple certificate, no Apple account) and creates that certificate in its own keychain the first time (`./phantom-sign.sh --setup` does it by hand, `PHANTOM_SIGN_SETUP=0` skips it).
+> Builds are not signed by a recognized authority. The macOS app is not notarized, so Gatekeeper blocks a DMG downloaded in a browser, and Windows may warn about an unknown publisher. See the [FAQ](#faq).
 
-The IDE checks the latest GitHub release for a newer build (see [Self-update](#self-update)); on Windows install the new release by hand. On first run you can import settings from an installed JetBrains IDE.
+**macOS:** open the DMG and drag Phantom to Applications. From a clone of this repository, `./phantom-install.sh --release` downloads the latest DMG without the quarantine flag, replaces `/Applications/Phantom.app` and restarts it (needs `gh auth login` or `GH_TOKEN`).
 
-## Plugins
+**Windows:** run the installer, or unpack the zip.
 
-Backend features live in a separate repository, [newkayak12/Phantom-plugins](https://github.com/newkayak12/Phantom-plugins), which every Phantom build registers as a plugin repository. When a project uses a matching library, the IDE suggests the plugin once; you can also install from Settings | Plugins. The bundled plugin versions are listed in `build/phantom-plugins-bundle.txt`.
+**Updates.** Phantom checks the latest GitHub release for a newer build. On macOS the update dialog offers Update and Restart: the IDE downloads the DMG, checks its sha256 against the digest GitHub lists, and swaps the app after it quits; on any failure the old app stays. On Windows the dialog opens the release page, and you install the new release by hand.
 
-| Bundled, built in this repository | Bundled, built in Phantom-plugins | Installed on demand from Phantom-plugins |
-|---|---|---|
-| GitHub plugin repository support (core) | `toml`, `yaml`, `sh` (Shell Script), `markdown`, `textmate`, `mermaid` | Support for Java: the Java language plugin, built in this repository and published through Phantom-plugins |
-| | `copyright`, `editorconfig`, `htmltools` | Support for Kotlin: the Kotlin language plugin, built by each release of this repository |
-| | `grammar`, `terminal`, `github` | Support for Gradle, Support for Gradle (Java), `gradle-dsl` |
-| | `properties`, `repository-search`, `json` | Support for Apache Maven, built by each release of this repository |
-| | `groovy-scripting`, `groovy-live-templates`, `images` | `lombok`, `decompiler`, `coverage`, `testng`, `java-i18n`, `junit`, `groovy` (need Java or Gradle) |
-| | `grid`, `git`, `theme`, `sync` | `spring`: beans, injection navigation, autowiring checks |
-| | `navbar`, `recentfiles`, `serviceview`, `endpoints` | `spring-boot`: `application.yml`/`.properties` completion and docs |
-| | | `jpa`: JPQL in `@Query`, derived query checks |
-| | | `db`: JDBC data sources, SQL console, schema tree |
-| | | `http-client`: `.http` request files |
-| | | `workspaces`, `tabs`, Phantom Icon Pack |
-| | | `bytecode`, `webp`, `modal-commit` (replace the upstream plugins left out of the bundle) |
-Docker, Kubernetes and database migrations have plugin projects and marketplace entries in [Phantom-plugins](https://github.com/newkayak12/Phantom-plugins); consult that repository for current feature coverage.
+## First run
+
+1. Open a project folder. Phantom starts with no language plugins.
+2. Phantom suggests the plugins the project needs (Java, Kotlin, Gradle, Maven, Spring and so on). Install them from the notification, or later from Settings | Plugins.
+3. Settings stay in a `PhantomIDEA` folder, so they carry over from one Phantom version to the next.
+
+## Features
+
+### Ghost Mode
+
+A switch for when an AI agent is editing your code. Turning it on keeps highlighting, syntax errors, completion and navigation, but stops inspections and background analysis, and turns off Code Vision, inlay hints and VCS annotation preloading. Turning it off restores the previous highlighting level. Toggle it from the View menu, the ghost button on the main toolbar, the status bar widget, or the editor banner (Turn off). It is off by default (registry key `phantom.ghost`).
+
+### Plugins installed on demand
+
+Backend features live in a separate repository, [Phantom-plugins](https://github.com/newkayak12/Phantom-plugins), which every Phantom build registers as a plugin repository. The IDE suggests a plugin once when a project needs it, and offers the newest release compatible with your IDE.
+
+| Plugin | What it adds |
+|---|---|
+| Support for Java, Kotlin, Gradle, Apache Maven | Language and build tool support |
+| `spring` | Beans, injection navigation, autowiring checks |
+| `spring-boot` | `application.yml`/`.properties` completion and docs |
+| `jpa` | JPQL in `@Query`, derived query checks |
+| `db` | JDBC data sources, SQL console, schema tree |
+| `http-client` | `.http` request files |
+| `lombok`, `decompiler`, `coverage`, `junit`, `testng` | Java tooling |
+
+Any GitHub repository (`owner/repo`) can be added as a plugin repository; private ones are read with a token (`GH_TOKEN`, `GITHUB_TOKEN` or `gh auth token`).
+
+### Themes
+
+Phantom Dark and Phantom Light are the default themes, with matching editor color schemes.
+
+### Backup and Sync
+
+Backup and Sync goes to a git repository you own. You name the repository; nothing goes to a JetBrains account.
+
+### GitHub login with gh
+
+GitHub login does not go through account.jetbrains.com. Phantom reuses `gh auth token` (the token login dialog has a From gh CLI button).
+
+## Privacy
+
+Phantom and its plugins collect nothing, and there is no Phantom server. Usage statistics stay off, and automatic requests to JetBrains services (error reports, log upload, surveys, plugin suggestions and others) stay off unless you start the IDE with `-Dphantom.jetbrains.services=true`. Phantom still connects to GitHub for updates and plugins, and to some other hosts when you ask for something (a JDK download, a Grazie language). The full list is in [PRIVACY.md](PRIVACY.md).
+
+## FAQ
+
+**macOS says Phantom "cannot be opened" or "is damaged".**
+The app is not notarized. Remove the quarantine flag after copying it to Applications:
+
+```bash
+xattr -dr com.apple.quarantine /Applications/Phantom.app
+```
+
+or open System Settings | Privacy & Security and click Open Anyway. `phantom-install.sh --release` avoids the flag altogether.
+
+**Windows warns about an unknown publisher.**
+The files are unsigned. In the SmartScreen dialog choose More info, then Run anyway.
+
+**A plugin fails to install.**
+Check that github.com is reachable, since plugins come from GitHub releases. In Settings | Plugins, make sure the Phantom-plugins repository is listed, and restart the IDE after installing. If it still fails, attach the log (below) to an issue.
+
+**Can I bring my settings from another IDE?**
+Export them there as a settings zip, then in Phantom use File | Manage IDE Settings | Import Settings. The first-run import wizard is not included. Settings from an earlier Phantom version carry over on their own.
+
+**Where are the logs?**
+Help | Show Log in Finder (Explorer on Windows) opens the folder. It is usually `~/Library/Logs/Phantom/PhantomIDEA` on macOS and `%LOCALAPPDATA%\Phantom\PhantomIDEA\log` on Windows; the file is `idea.log`.
+
+**How do I report a problem?**
+Open an issue in [GitHub Issues](https://github.com/newkayak12/Phantom/issues) with the Phantom version (Help | About), your OS, steps to reproduce, and `idea.log`.
 
 ## Build from source
 
-Needs macOS on Apple Silicon, 16 GB+ RAM, about 120 GB free disk for the first build.
-
-```bash
-git clone git@github.com:newkayak12/Phantom.git phantom-idea && cd phantom-idea
-# Android modules are still referenced by the build graph; fetch the matching tag
-git clone --depth 1 --branch idea/262.10968.63 https://github.com/JetBrains/android.git android
-# Bundled plugins are downloaded from the phantom-libs release in build/phantom-plugins-bundle.txt
-# (PHANTOM_PLUGINS_REPO=<Phantom-plugins checkout> builds them from source instead)
-./phantom-build.sh   # PHANTOM_WINDOWS=0 skips the Windows build, PHANTOM_MACOS=0 the macOS one
-```
-
-`phantom-build.sh` downloads the pinned plugin archives from phantom-libs. Set `PHANTOM_PLUGINS_REPO` to build them from a local checkout instead. The first build takes about 2 hours; later builds take minutes. Output goes to `out/phantom-idea/artifacts/`. The unbundled Kotlin and Maven plugins are built only with `PHANTOM_PUBLISH_PLUGINS=1` (`phantom-release.sh` sets it), as zips under the `*-plugins/` folder; without it the build skips their ~190 targets. The build no longer modifies tracked files: `phantom-build.sh` passes the display version as `-Dphantom.version.major` and `-Dphantom.version.minor`, and the tracked `IdeaApplicationInfo.xml` keeps a placeholder (`0` / `0.0`). So the IDE run from sources, or `installers.cmd` run directly, shows version 0.0. This change (commit `048852ca23`) has not been built or tested yet.
-
-Versions: display `YY.MM.DD`, build number `PH-<YYMMDD>.<N>`, and an internal platform build `262.<YYMMDD>` so plugins compatible with platform 262 keep loading.
-
-To edit or debug the platform, open this checkout's root as the existing project and use the shared **IDEA** run configuration. The project SDK is `jbr-25` (JDK 25). Source runs and packaged builds can load different plugins, so check which one you are running before validating a change to a replaced plugin. The current bundle configuration takes 26 plugins from Phantom-plugins.
-
-## Docs
-
-- [CHANGELOG.md](CHANGELOG.md): changes per release
-- [PRIVACY.md](PRIVACY.md): what Phantom collects (nothing) and what it connects to
-- [PERFORMANCE.md](PERFORMANCE.md): startup time and memory against another IDE
+Phantom builds on macOS with Apple Silicon. Steps, requirements and notes for working on the code are in [BUILDING.md](BUILDING.md). Changes per release are in [CHANGELOG.md](CHANGELOG.md).
 
 ## Upstream and trademarks
 
 > Phantom is not affiliated with or endorsed by JetBrains. IntelliJ and IntelliJ IDEA are trademarks of JetBrains s.r.o.
 
 Based on [JetBrains/intellij-community](https://github.com/JetBrains/intellij-community) tag `idea/262.10968.63`. The first commit is the upstream tree (without its README and without upstream history); Phantom changes start after it.
-
-## Contributing
-
-This is a personal fork shaped by one developer's Kotlin and Spring backend work; report problems in this repository's GitHub Issues. [Phantom quality](.github/workflows/phantom-quality.yml) checks repository scripts and workflows in CI. Run affected IDE tests locally with `./tests.cmd`.
 
 ## License
 
