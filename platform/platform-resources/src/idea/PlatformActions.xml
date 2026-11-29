@@ -1069,9 +1069,11 @@
       <reference ref="SettingsEntryPoint"/>
     </group>
 
+    <!-- phantom-idea: registered outside MainToolbarLeft so it is off by default but still available -->
+    <action id="main.toolbar.Project" class="com.intellij.openapi.wm.impl.headertoolbar.ProjectToolbarWidgetAction"/>
     <group id="MainToolbarNewUI">
       <group id="MainToolbarLeft" searchable="false">
-        <action id="main.toolbar.Project" class="com.intellij.openapi.wm.impl.headertoolbar.ProjectToolbarWidgetAction"/>
+        <!-- phantom-idea: project widget is not in the default main toolbar; Customize Toolbar can still add it -->
         <group id="MainToolbarGeneralActionsGroup" searchable="false">
           <separator/>
         </group>
@@ -1977,7 +1979,7 @@
   <!-- phantom-idea: token for private GitHub plugin repositories -->
   <actions resource-bundle="messages.PhantomIdeBundle">
     <action class="dev.phantom.ide.plugins.SetGitHubPluginTokenAction" id="Phantom.SetGitHubPluginToken"/>
-    <!-- phantom-idea: Ghost Mode toggle in the View menu and the main toolbar after the project and VCS widgets -->
+    <!-- phantom-idea: Ghost Mode toggle in the View menu and the main toolbar after the worktree and VCS widgets -->
     <action class="dev.phantom.ide.ghost.PhantomGhostModeAction" id="Phantom.ToggleGhostMode" icon="dev.phantom.ide.icons.PhantomIcons.GhostOff">
       <add-to-group group-id="ViewMenu" anchor="after" relative-to-action="ViewAppearanceGroup"/>
       <add-to-group group-id="MainToolbarLeft" anchor="last"/>

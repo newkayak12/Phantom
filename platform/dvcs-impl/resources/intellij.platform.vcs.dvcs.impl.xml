@@ -102,11 +102,17 @@
     </group>
 
     <action id="CheckIgnoredAndNotExcludedDirectories" class="com.intellij.dvcs.ignore.CheckIgnoredToExcludeAction"/>
+    <!-- phantom-idea: worktree widget at the start of the main toolbar, where the project widget used to be -->
+    <action id="Phantom.WorktreeWidget" class="dev.phantom.vcs.worktree.PhantomWorktreeWidgetAction">
+      <add-to-group group-id="MainToolbarLeft" anchor="first"/>
+    </action>
   </actions>
 
   <projectListeners>
     <listener class="com.intellij.dvcs.shelf.ShelfViewUpdater" topic="com.intellij.dvcs.repo.VcsRepositoryMappingListener" activeInHeadlessMode="false"/>
     <listener class="com.intellij.dvcs.repo.rhizome.RepositoryCountUpdater" topic="com.intellij.dvcs.repo.VcsRepositoryMappingListener" activeInHeadlessMode="false"/>
+    <!-- phantom-idea: clear the worktree widget's cached layout when repositories change -->
+    <listener class="dev.phantom.vcs.worktree.PhantomWorktreeWidgetAction$MappingListener" topic="com.intellij.dvcs.repo.VcsRepositoryMappingListener"/>
   </projectListeners>
 
   <extensions defaultExtensionNs="com.intellij">
