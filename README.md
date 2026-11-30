@@ -81,6 +81,15 @@ Download from [GitHub Releases](https://github.com/newkayak12/Phantom/releases/l
 
 A switch for when an AI agent is editing your code. Turning it on keeps highlighting, syntax errors, completion and navigation, but stops inspections and background analysis, and turns off Code Vision, inlay hints and VCS annotation preloading. Turning it off restores the previous highlighting level. Toggle it from the View menu, the ghost button on the main toolbar, the status bar widget, or the editor banner (Turn off). It is off by default (registry key `phantom.ghost`).
 
+Measured on a Spring project (Phantom 26.11.30, a 900-line Java file open in the editor and rewritten and saved once a second for 30 seconds, as an agent would):
+
+| | Ghost Mode off | Ghost Mode on | Change |
+|---|---|---|---|
+| CPU average | 18.6% | 12.4% | -33% |
+| CPU peak | 333% | 101% | -70% |
+| Physical footprint | 3.5 GB | 3.5 GB | about the same |
+| Java heap used | 1.23 GB | 0.90 GB | -330 MB |
+
 ### Plugins installed on demand
 
 Backend features live in a separate repository, [Phantom-plugins](https://github.com/newkayak12/Phantom-plugins), which every Phantom build registers as a plugin repository. The IDE suggests a plugin once when a project needs it, and offers the newest release compatible with your IDE.
