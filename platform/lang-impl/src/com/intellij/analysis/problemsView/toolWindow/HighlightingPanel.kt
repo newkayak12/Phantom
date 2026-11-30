@@ -29,7 +29,6 @@ import com.intellij.util.concurrency.ThreadingAssertions
 import com.intellij.util.concurrency.annotations.RequiresBackgroundThread
 import com.intellij.util.concurrency.annotations.RequiresReadLock
 import com.intellij.util.ui.tree.TreeUtil
-import dev.phantom.ide.PhantomIdeBundle
 import dev.phantom.ide.ghost.PhantomGhostMode
 import org.jetbrains.annotations.ApiStatus
 import org.jetbrains.annotations.Nls
@@ -185,7 +184,7 @@ open class HighlightingPanel(project: Project, state: ProblemsViewState) // open
     ApplicationManager.getApplication().assertIsNonDispatchThread()
     val file = getCurrentFile() ?: return Status(ProblemsViewBundle.message("problems.view.highlighting.no.selected.file"))
     if (PowerSaveMode.isEnabled()) return Status(ProblemsViewBundle.message("problems.view.highlighting.power.save.mode"))
-    if (PhantomGhostMode.isEnabled()) return Status(PhantomIdeBundle.message("phantom.ghost.problems.paused")) // phantom-idea: Current File tab stops following analysis in Ghost Mode
+    if (PhantomGhostMode.isEnabled()) return Status(ProblemsViewBundle.message("phantom.ghost.problems.paused")) // phantom-idea: Current File tab stops following analysis in Ghost Mode
     val document = getCurrentDocument() ?: return statusAnalyzing(file)
 
     // todo IJPL-339 it's not safe to take a random editor anymore
