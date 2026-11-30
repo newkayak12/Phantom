@@ -58,6 +58,7 @@ import com.intellij.ui.popup.PopupFactoryImpl;
 import com.intellij.util.Alarm;
 import com.intellij.util.concurrency.AppExecutorUtil;
 import com.intellij.util.ui.UIUtil;
+import dev.phantom.ide.ghost.PhantomGhostMode;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -450,7 +451,8 @@ public class EditorMouseHoverPopupManager implements Disposable {
   }
 
   private static @Nullable PsiElement findElementForQuickDoc(@NotNull Editor editor, int offset, @NotNull Project project) {
-    if (!EditorSettingsExternalizable.getInstance().isShowQuickDocOnMouseOverElement()) {
+    if (!EditorSettingsExternalizable.getInstance().isShowQuickDocOnMouseOverElement() ||
+        PhantomGhostMode.isEnabled()) { // phantom-idea: no quick documentation on hover in Ghost Mode
       return null;
     }
     PsiFile psiFile = PsiDocumentManager.getInstance(project).getPsiFile(editor.getDocument());

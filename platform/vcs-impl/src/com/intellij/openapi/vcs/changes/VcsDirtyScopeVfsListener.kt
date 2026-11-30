@@ -14,6 +14,7 @@ import com.intellij.vcsUtil.VcsUtil
 import com.intellij.vfs.AsyncVfsEventsListener
 import com.intellij.vfs.AsyncVfsEventsPostProcessor
 import com.intellij.vfs.AsyncVfsEventsPostProcessorImpl.Companion.waitEventsProcessed
+import dev.phantom.ide.ghost.PhantomGhostMode
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.job
@@ -47,7 +48,7 @@ class VcsDirtyScopeVfsListener(private val project: Project, coroutineScope: Cor
 
   override suspend fun filesChanged(events: List<VFileEvent>) {
     val vcsManager = ProjectLevelVcsManager.getInstance(project)
-    if (isForbid || !vcsManager.hasActiveVcss()) {
+    if (isForbid || PhantomGhostMode.isEnabled() || !vcsManager.hasActiveVcss()) { // phantom-idea: no automatic change list refresh in Ghost Mode
       return
     }
 

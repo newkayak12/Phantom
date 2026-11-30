@@ -418,6 +418,9 @@
               activeInHeadlessMode="false" activeInTestMode="false"/>
     <listener class="com.intellij.vcs.commit.CommitSessionCollector$MyAnActionListener"
               topic="com.intellij.openapi.actionSystem.ex.AnActionListener"/>
+    <!-- phantom-idea: applies Ghost Mode changes to line status trackers and change lists -->
+    <listener class="dev.phantom.vcs.ghost.PhantomGhostVcsListener"
+              topic="com.intellij.openapi.util.registry.RegistryValueListener"/>
   </applicationListeners>
 
   <projectListeners>

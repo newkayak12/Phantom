@@ -31,6 +31,7 @@ import com.intellij.util.Alarm;
 import com.intellij.util.concurrency.AppExecutorUtil;
 import com.intellij.util.concurrency.ThreadingAssertions;
 import com.intellij.util.ui.UIUtil;
+import dev.phantom.ide.ghost.PhantomGhostMode;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -130,7 +131,7 @@ class AutoPopupControllerImpl extends AutoPopupController {
     if (!CodeInsightSettings.getInstance().AUTO_POPUP_COMPLETION_LOOKUP && !alwaysAutoPopup) {
       return;
     }
-    if (PowerSaveMode.isEnabled()) {
+    if (PowerSaveMode.isEnabled() || PhantomGhostMode.isEnabled()) { // phantom-idea: no completion auto-popup in Ghost Mode
       return;
     }
 
@@ -153,7 +154,7 @@ class AutoPopupControllerImpl extends AutoPopupController {
 
   @Override
   public void autoPopupParameterInfo(@NotNull Editor editor, @Nullable PsiElement highlightedElement) {
-    if (PowerSaveMode.isEnabled()) return;
+    if (PowerSaveMode.isEnabled() || PhantomGhostMode.isEnabled()) return; // phantom-idea: no parameter info auto-popup in Ghost Mode
 
     ThreadingAssertions.assertEventDispatchThread();
     CodeInsightSettings settings = CodeInsightSettings.getInstance();

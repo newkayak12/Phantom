@@ -19,6 +19,7 @@ import com.intellij.openapi.util.registry.Registry
 import com.intellij.psi.PsiManager
 import com.intellij.psi.impl.PsiManagerEx
 import com.intellij.serviceContainer.AlreadyDisposedException
+import dev.phantom.ide.ghost.PhantomGhostMode
 
 private val EP_NAME = create<EssentialHighlightingRestarterDisablement>("com.intellij.daemon.essentialHighlightingRestarterDisablement")
 
@@ -51,6 +52,7 @@ internal class EssentialHighlightingRestarter() : SaveAndSyncHandlerListener {
 
 private suspend fun requestRestartToCompleteEssentialHighlighting(project: Project) {
   if (!project.isInitialized() ||
+      PhantomGhostMode.isEnabled() || // phantom-idea: no full analysis on save in Ghost Mode
       !Registry.`is`("highlighting.essential.should.restart.in.full.mode.on.save.all", true) ||
       isEssentialHighlightingRestarterDisabledForProject(project)) {
     return

@@ -106,6 +106,10 @@
     <action id="Phantom.WorktreeWidget" class="dev.phantom.vcs.worktree.PhantomWorktreeWidgetAction">
       <add-to-group group-id="MainToolbarLeft" anchor="first"/>
     </action>
+    <!-- phantom-idea: Ghost Mode toggle right after the worktree widget -->
+    <reference ref="Phantom.ToggleGhostMode">
+      <add-to-group group-id="MainToolbarLeft" relative-to-action="Phantom.WorktreeWidget" anchor="after"/>
+    </reference>
   </actions>
 
   <projectListeners>
