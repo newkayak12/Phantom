@@ -19,6 +19,7 @@ import com.intellij.testFramework.TestModeFlags;
 import com.intellij.util.concurrency.ThreadingAssertions;
 import com.intellij.util.concurrency.annotations.RequiresEdt;
 import com.intellij.util.ui.UIUtil;
+import dev.phantom.ide.ghost.PhantomGhostMode;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.TestOnly;
@@ -29,6 +30,7 @@ public final class IdentifierHighlighterPassFactory {
   @ApiStatus.Internal
   public static boolean shouldHighlightIdentifiers(@NotNull PsiFile psiFile, @NotNull Editor editor) {
     return CodeInsightSettings.getInstance().HIGHLIGHT_IDENTIFIER_UNDER_CARET &&
+           !PhantomGhostMode.isEnabled() && // phantom-idea: no identifier-under-caret highlighting in Ghost Mode
            (!editor.isOneLineMode() || !((EditorEx)editor).isEmbeddedIntoDialogWrapper()) &&
            checkDumbMode(psiFile) &&
            isEnabled() &&

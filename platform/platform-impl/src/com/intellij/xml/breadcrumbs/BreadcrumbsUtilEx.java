@@ -9,6 +9,7 @@ import com.intellij.psi.FileViewProvider;
 import com.intellij.psi.PsiManager;
 import com.intellij.ui.breadcrumbs.BreadcrumbsProvider;
 import com.intellij.ui.breadcrumbs.BreadcrumbsUtil;
+import dev.phantom.ide.ghost.PhantomGhostMode;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -33,7 +34,7 @@ public final class BreadcrumbsUtilEx {
 
   public static @Nullable BreadcrumbsProvider findProvider(boolean checkSettings, @NotNull FileViewProvider viewProvider) {
     EditorSettingsExternalizable settings = EditorSettingsExternalizable.getInstance();
-    if (checkSettings && !settings.isBreadcrumbsShown()) return null;
+    if (checkSettings && (!settings.isBreadcrumbsShown() || PhantomGhostMode.isEnabled())) return null; // phantom-idea: no breadcrumbs in Ghost Mode
 
     Language baseLang = viewProvider.getBaseLanguage();
     if (checkSettings && !isBreadcrumbsShownFor(baseLang)) return null;

@@ -26,6 +26,7 @@ import com.intellij.openapi.vfs.VirtualFile
 import com.intellij.psi.codeStyle.CodeStyleSettings
 import com.intellij.psi.codeStyle.CommonCodeStyleSettings
 import com.intellij.util.cancelOnDispose
+import dev.phantom.ide.ghost.PhantomGhostMode
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -693,7 +694,8 @@ class SettingsImpl internal constructor(private val editor: EditorImpl?, kind: E
   }
 
   override fun areStickyLinesShown(): Boolean {
-    return state.myStickyLinesShown && state.myStickyLinesShownForLanguage
+    return state.myStickyLinesShown && state.myStickyLinesShownForLanguage &&
+           !PhantomGhostMode.isEnabled() // phantom-idea: no sticky lines in Ghost Mode
   }
 
   override fun getStickyLinesLimit(): Int {

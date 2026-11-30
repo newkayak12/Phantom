@@ -105,6 +105,7 @@ import com.intellij.util.messages.Topic.ProjectLevel
 import com.intellij.util.ui.UIUtil
 import com.intellij.vcs.commit.isNonModalCommit
 import com.intellij.vcsUtil.VcsUtil
+import dev.phantom.ide.ghost.PhantomGhostMode
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -434,6 +435,7 @@ class LineStatusTrackerManager(
 
   private fun canCreateTrackerFor(virtualFile: VirtualFile, document: Document): Boolean {
     if (isDisposed) return false
+    if (PhantomGhostMode.isEnabled()) return false // phantom-idea: no line status gutter in Ghost Mode
     return runReadActionBlocking {
       virtualFile.isValid &&
       !virtualFile.fileType.isBinary &&

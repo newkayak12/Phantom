@@ -123,6 +123,7 @@ import com.intellij.util.ui.EDT;
 import com.intellij.util.ui.UIUtil;
 import com.intellij.util.ui.tree.TreeModelAdapter;
 import com.intellij.util.ui.tree.TreeUtil;
+import dev.phantom.ide.ghost.PhantomGhostMode;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
@@ -311,7 +312,9 @@ public class StructureViewComponent extends SimpleToolWindowPanel implements Tre
     myTree.setCellRenderer(new NodeRenderer());
     myTree.getSelectionModel().setSelectionMode(TreeSelectionModel.DISCONTIGUOUS_TREE_SELECTION);
     myTree.setShowsRootHandles(true);
-    registerPsiListener(myProject, this, this::queueUpdate);
+    registerPsiListener(myProject, this, () -> {
+      if (!PhantomGhostMode.isEnabled()) queueUpdate(); // phantom-idea: no automatic Structure view refresh in Ghost Mode
+    });
     myProject.getMessageBus().connect(this).subscribe(UISettingsListener.TOPIC, o -> rebuild());
 
     if (showScrollToFromSourceActions()) {

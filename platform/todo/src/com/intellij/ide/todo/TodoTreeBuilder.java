@@ -49,6 +49,7 @@ import com.intellij.util.concurrency.annotations.RequiresEdt;
 import com.intellij.util.containers.ContainerUtil;
 import com.intellij.util.ui.UIUtil;
 import com.intellij.util.ui.tree.TreeUtil;
+import dev.phantom.ide.ghost.PhantomGhostMode;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -853,6 +854,7 @@ public abstract class TodoTreeBuilder implements Disposable {
     }
 
     private void scheduleMarkFileAsDirtyAndUpdateTree(@Nullable PsiFile file) {
+      if (PhantomGhostMode.isEnabled()) return; // phantom-idea: no automatic TODO view refresh in Ghost Mode
       VirtualFile virtualFile = file != null ? file.getVirtualFile() : null;
       if (virtualFile != null) {
         myCoroutineHelper.scheduleMarkFilesAsDirtyAndUpdateTree(List.of(virtualFile));

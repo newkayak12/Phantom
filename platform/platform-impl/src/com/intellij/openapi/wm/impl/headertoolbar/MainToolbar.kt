@@ -77,6 +77,7 @@ import com.intellij.util.ui.JBUI
 import com.intellij.util.ui.JBUI.CurrentTheme.Toolbar.mainToolbarButtonInsets
 import com.intellij.util.ui.showingScope
 import com.jetbrains.WindowDecorations
+import dev.phantom.ide.ghost.PhantomGhostMode
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
@@ -592,9 +593,7 @@ internal fun blockingComputeMainActionGroups(
 }
 
 private fun filterTopLevelMainToolbarActions(actionGroup: ActionGroup, excludedActionIds: Set<String>): ActionGroup {
-  if (excludedActionIds.isEmpty()) {
-    return actionGroup
-  }
+  // phantom-idea: always filtered, so Ghost Mode can hide the VCS widget
   return MainToolbarTopLevelActionGroupFilter(actionGroup, excludedActionIds)
 }
 
@@ -606,6 +605,7 @@ private class MainToolbarTopLevelActionGroupFilter(
   override fun getChildren(e: AnActionEvent?): Array<AnAction> {
     return delegate.getChildren(e)
       .filterNot { action -> actionId(action)?.let(excludedActionIds::contains) == true }
+      .filterNot { action -> PhantomGhostMode.isEnabled() && actionId(action) == "MainToolbarVCSGroup" } // phantom-idea: no VCS widget in Ghost Mode
       .toTypedArray()
   }
 

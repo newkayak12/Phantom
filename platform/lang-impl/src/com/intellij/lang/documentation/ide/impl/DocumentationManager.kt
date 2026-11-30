@@ -38,6 +38,7 @@ import com.intellij.platform.ide.documentation.DOCUMENTATION_TARGETS
 import com.intellij.platform.util.coroutines.childScope
 import com.intellij.ui.popup.AbstractPopup
 import com.intellij.util.ui.EDT
+import dev.phantom.ide.ghost.PhantomGhostMode
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
@@ -231,6 +232,7 @@ class DocumentationManager(private val project: Project, private val coroutineSc
   }
 
   internal fun autoShowDocumentationOnItemChange(lookup: LookupEx) {
+    if (PhantomGhostMode.isEnabled()) return // phantom-idea: no quick documentation auto-popup in Ghost Mode
     val settings = CodeInsightSettings.getInstance()
     val inModalContext = isModalContext(lookup.editor.component)
     if ((!inModalContext && !settings.AUTO_POPUP_JAVADOC_INFO)
