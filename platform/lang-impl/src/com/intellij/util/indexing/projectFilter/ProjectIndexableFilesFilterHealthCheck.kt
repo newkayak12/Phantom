@@ -49,6 +49,10 @@ internal class ProjectIndexableFilesFilterHealthCheckStarter : ProjectActivity {
     if (ApplicationManager.getApplication().isUnitTestMode) {
       throw ExtensionNotApplicableException.create()
     }
+    // phantom-idea: the periodic check walks every project file every 5 minutes only to log filter mismatches; opt in with -Dphantom.index.health.check=true
+    if (!SystemProperties.getBooleanProperty("phantom.index.health.check", false)) {
+      throw ExtensionNotApplicableException.create()
+    }
   }
 
   override suspend fun execute(project: Project) {
