@@ -15,7 +15,9 @@ private const val DEFAULT_MAX_HEAP = "2048m"
 
 private val COMMON_VM_OPTIONS: List<String> = listOf(
   "-XX:JbrShrinkingGcMaxHeapFreeRatio=40", // IJPL-181469. Used in a couple with AppIdleMemoryCleaner.runGc()
-  "-XX:ReservedCodeCacheSize=512m",
+  // phantom-idea: 256m instead of 512m; with -XX:CICompilerCount=2 and no assertions the code cache stays well below it, and a
+  // smaller reservation trims segmented code-cache bookkeeping. A user .vmoptions line still overrides it
+  "-XX:ReservedCodeCacheSize=256m",
   "-XX:+HeapDumpOnOutOfMemoryError",
   "-XX:-OmitStackTraceInFastThrow",
   "-XX:CICompilerCount=2",
