@@ -19,6 +19,8 @@
 
 - 문서: README와 README.ko에 v26.11.30.1과 v26.12.02.1의 유휴 CPU, 힙, footprint 측정값을 추가했다.
 
+- 버그 수정: Phantom 플러그인 목록에서 설치한 플러그인이 콘텐츠 모듈 id(`intellij.gradle`)로 의존하는 플러그인을 찾지 못해 꺼진 채 남던 문제를 고쳤다. 모듈 id `intellij.x`는 별칭 `com.intellij.x`를 가진 플러그인으로, 플러그인 id 자체도 같은 목록에서 찾아 함께 설치한다. 어느 저장소에도 없는 필수 의존성은 알림으로 이름을 알린다.
+
 - 성능: 5분마다 프로젝트 파일 전체를 훑어 인덱스 필터 불일치를 로그로만 남기던 `ProjectIndexableFilesFilterHealthCheck`를 기본으로 껐다. 유휴 CPU의 대부분이 여기서 나왔다. `-Dphantom.index.health.check=true`로 다시 켠다.
 
 - 성능: 기본 JVM 옵션의 `-XX:ReservedCodeCacheSize`를 512m에서 256m로 줄였다. 기본 최대 힙은 이미 2048m이며(실행 중인 3 GB는 사용자 vmoptions의 `-Xmx3072m`에서 온다) 메모리 설정 대화상자와 문서 렌더러가 `-Xmx` 값을 읽으므로 비율 기반 힙으로 바꾸지 않았다. 사용자 vmoptions는 그대로 우선한다.

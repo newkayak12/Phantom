@@ -76,11 +76,22 @@ class GitHubPluginRepositoryTest {
     assertEquals(listOf("com.intellij.modules.java", "com.intellij.java"), providers[0].aliases)
     assertEquals(emptyList<String>(), providers[1].aliases)
     assertEquals("dev.phantom.java", PhantomDependencyAliases.aliasOwner(providers, "com.intellij.java")?.id)
-    assertNull(PhantomDependencyAliases.aliasOwner(providers, "dev.phantom.gradle"))
+    assertEquals("dev.phantom.gradle", PhantomDependencyAliases.aliasOwner(providers, "dev.phantom.gradle")?.id)
 
     GitHubPluginRepository.parseMetadata(json.byteInputStream(), GitHubPluginRepository.parse("a/aliases-test")!!, PluginDtoModelBuilderFactory)
     assertEquals("dev.phantom.java", PhantomDependencyAliases.resolve("com.intellij.modules.java")?.idString)
     assertNull(PhantomDependencyAliases.resolve("com.example.unknown"))
+  }
+
+  @Test
+  fun `content module ids resolve to the plugin listing the matching plugin alias`() {
+    val providers = GitHubPluginRepository.parseProviders("""{"plugins": [
+      {"id": "dev.phantom.gradle-core", "download": "a/core.zip", "aliases": ["com.intellij.gradle"]},
+      {"id": "dev.phantom.gradle-java", "download": "a/java.zip", "aliases": ["org.jetbrains.plugins.gradle"]}]}""")
+    assertEquals("dev.phantom.gradle-core", PhantomDependencyAliases.aliasOwner(providers, "intellij.gradle")?.id)
+    assertEquals("dev.phantom.gradle-core", PhantomDependencyAliases.aliasOwner(providers, "com.intellij.gradle")?.id)
+    assertNull(PhantomDependencyAliases.aliasOwner(providers, "intellij.gradle.java"))
+    assertNull(PhantomDependencyAliases.aliasOwner(providers, "gradle"))
   }
 
   @Test
