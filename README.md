@@ -90,6 +90,14 @@ Measured on a Spring project (Phantom 26.11.30, a 900-line Java file open in the
 | Physical footprint | 3.5 GB | 3.5 GB | about the same |
 | Java heap used | 1.23 GB | 0.90 GB | -330 MB |
 
+Idle CPU, measured on the same project about 20 minutes after startup with nothing being edited (sum of Java thread CPU time over about 3 minutes):
+
+| | v26.11.30.1 | v26.12.02.1 | Change |
+|---|---|---|---|
+| Idle CPU | about 28% | about 5.6% | -80% |
+| Java heap used | 590 MB | 518 MB | -72 MB |
+| Physical footprint | 3.5 GB | 2.6 GB | -0.9 GB |
+
 ### Plugins installed on demand
 
 Backend features live in a separate repository, [Phantom-plugins](https://github.com/newkayak12/Phantom-plugins), which every Phantom build registers as a plugin repository. The IDE suggests a plugin once when a project needs it, and offers the newest release compatible with your IDE.
