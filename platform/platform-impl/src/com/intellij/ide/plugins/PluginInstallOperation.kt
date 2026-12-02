@@ -322,6 +322,7 @@ class PluginInstallOperation(
 
     val missingRequiredPlugins: MutableMap<PluginId, PluginUiModel> = HashMap()
     val missingOptionalPlugins: MutableMap<PluginId, PluginUiModel> = HashMap()
+    val unresolvedRequired = LinkedHashSet<String>() // phantom-idea: report required dependencies no repository provides
 
     for (dependency in pluginNode.getDependencies()) {
       LOG.debug { "Processing depends dependency: " + dependency.pluginId + " optional=" + dependency.isOptional }
@@ -360,6 +361,7 @@ class PluginInstallOperation(
       }
       else {
         LOG.debug { "Plugin $resolvedDependencyId is not found in the repository" }
+        if (!dependency.isOptional) unresolvedRequired += dependencyId.idString // phantom-idea: report required dependencies no repository provides
       }
     }
 
@@ -396,6 +398,7 @@ class PluginInstallOperation(
         }
         else {
           LOG.debug { "Plugin $resolvedDependencyId is not found in the repository" }
+          unresolvedRequired += dependencyPluginId.idString // phantom-idea: report required dependencies no repository provides
         }
       }
       for (dependencyModuleId in module.moduleDependencies.modules) {
@@ -410,6 +413,7 @@ class PluginInstallOperation(
         val resolvedDependencyId = resolveModuleInMarketplaceWithCache(dependencyModuleId.name)
         if (resolvedDependencyId == null) {
           LOG.debug { "Dependency is not resolved" }
+          unresolvedRequired += dependencyModuleId.name // phantom-idea: report required dependencies no repository provides
           continue
         }
         LOG.debug { "Dependency is resolved into $resolvedDependencyId" }
@@ -428,6 +432,7 @@ class PluginInstallOperation(
         }
         else {
           LOG.debug { "Plugin $resolvedDependencyId is not found in the repository" }
+          unresolvedRequired += dependencyModuleId.name // phantom-idea: report required dependencies no repository provides
         }
       }
       null
@@ -440,6 +445,7 @@ class PluginInstallOperation(
       }
     }
     // optional modules are skipped because they form a majority of content modules and the result is not really used, see comment below
+    dev.phantom.ide.plugins.PhantomDependencyAliases.reportUnresolved(pluginNode.name, unresolvedRequired) // phantom-idea: report required dependencies no repository provides
 
     if (!prepareDependencies(
         pluginNode = pluginNode,
