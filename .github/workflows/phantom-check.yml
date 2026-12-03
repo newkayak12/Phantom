@@ -10,6 +10,15 @@ on:
       - '**/*.xml'
       - '**/*.iml'
       - '.github/workflows/phantom-check.yml'
+  # A cache saved on main is visible to every pull request; one saved on a PR branch is not
+  push:
+    branches: [main]
+    paths:
+      - '**/*.kt'
+      - '**/*.java'
+      - '**/*.xml'
+      - '**/*.iml'
+      - '.github/workflows/phantom-check.yml'
   workflow_dispatch:
     inputs:
       module:
@@ -44,11 +53,23 @@ jobs:
       - name: Android checkout
         run: git clone --depth 1 --branch idea/262.10968.63 https://github.com/JetBrains/android.git android
 
+      # Reuse compiled actions and downloads between runs: a cold run rebuilds the platform and takes about 3 hours
+      - name: Bazel cache
+        uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: |
+            ~/.cache/phantom-bazel-disk
+            ~/.cache/phantom-bazel-repo
+          key: phantom-bazel-${{ runner.os }}-${{ github.sha }}
+          restore-keys: |
+            phantom-bazel-${{ runner.os }}-
+
       - name: Bazel limits
         run: |
-          cat > .bazelrc-user.bazelrc <<'EOF'
+          cat > .bazelrc-user.bazelrc <<EOF
           common --jobs=HOST_CPUS --worker_max_multiplex_instances=JvmCompile=HOST_CPUS
           common --local_resources=memory=HOST_RAM*.5 --local_resources=cpu=HOST_CPUS
+          common --disk_cache=$HOME/.cache/phantom-bazel-disk --repository_cache=$HOME/.cache/phantom-bazel-repo
           EOF
 
       - name: Tests
