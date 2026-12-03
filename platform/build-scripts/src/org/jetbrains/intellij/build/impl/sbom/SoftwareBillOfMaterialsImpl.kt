@@ -203,6 +203,8 @@ class SoftwareBillOfMaterialsImpl(
   }
 
   override suspend fun generate() {
+    // phantom-idea: use the license list bundled with the SPDX library; fetching https://spdx.org/licenses failed release builds on network errors
+    System.setProperty("SPDXParser.OnlyUseLocalLicenses", "true")
     val skipReason = when {
       !context.shouldBuildDistributions() -> "No distribution was built"
       documentNamespace == null -> "Document namespace isn't specified"
