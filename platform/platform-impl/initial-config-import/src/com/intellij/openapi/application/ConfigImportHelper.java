@@ -224,6 +224,7 @@ public final class ConfigImportHelper {
           }
           else {
             tempBackup = backupAndDeleteCurrentConfig(newConfigDir, log, importSettings);
+            restorePluginsFromBackup(tempBackup, newConfigDir, log); // phantom-idea: keep installed plugins on a clean start
             importScenarioStatistics = ImportOldConfigsUsagesCollector.InitialImportScenario.RESTORE_DEFAULT_ACTION;
           }
         }
@@ -435,6 +436,16 @@ public final class ConfigImportHelper {
         System.exit(0);
       }
     }
+  }
+
+  // phantom-idea: a clean start resets settings but keeps the installed plugins from the backup
+  private static void restorePluginsFromBackup(Path tempBackup, Path newConfigDir, Logger log) throws IOException {
+    var pluginBackup = tempBackup.resolve(PLUGINS);
+    if (!Files.isDirectory(pluginBackup)) return;
+    var pluginDir = newConfigDir.getFileSystem().getPath(PathManager.getPluginsDir().toString());
+    log.info("Restoring plugins from " + pluginBackup + " to " + pluginDir);
+    NioFiles.createDirectories(pluginDir);
+    NioFiles.copyRecursively(pluginBackup, pluginDir);
   }
 
   private static Path backupAndDeleteCurrentConfig(Path currentConfig, Logger log, @Nullable ConfigImportSettings settings) throws IOException {
