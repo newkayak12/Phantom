@@ -350,6 +350,8 @@ internal class MarketplacePluginsTab @RequiresEdt constructor(
                                                         marketplacePanel.doLayout()
                                                         marketplacePanel.initialSelection()
 
+                                                        // phantom-idea: a reload subscribes again; cancel the previous subscription, which otherwise keeps the old list alive
+                                                        pluginUpdateSubscription?.cancel()
                                                         pluginUpdateSubscription = PluginUpdatesService.getInstance().subscribe { updates ->
                                                           val updateModels: List<PluginUiModel> = updates.all.filter { plugin -> pluginModelFacade.isEnabled(plugin) }
                                                           setUpdateDescriptors(marketplacePanel, updateModels)
