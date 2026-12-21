@@ -151,6 +151,11 @@ internal object RepositoryMetadataCache {
   private val ttl = 6.hours
   @Volatile private var entry: Pair<TimeSource.Monotonic.ValueTimeMark, List<String>>? = null
 
+  /** Forgets the fetched metadata, so the next [get] reads the repositories again. */
+  fun clear() {
+    entry = null
+  }
+
   suspend fun get(): List<String> {
     entry?.let { (fetched, metadata) -> if (fetched.elapsedNow() < ttl) return metadata }
     val metadata = withContext(Dispatchers.IO) {

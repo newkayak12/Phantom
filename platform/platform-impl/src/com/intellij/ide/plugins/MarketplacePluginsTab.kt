@@ -35,6 +35,7 @@ import com.intellij.ide.plugins.newui.SearchUpDownPopupController
 import com.intellij.ide.plugins.newui.SearchWords
 import com.intellij.ide.plugins.newui.UiPluginManager
 import com.intellij.ide.plugins.newui.getPluginsViewCustomizer
+import com.intellij.icons.AllIcons
 import com.intellij.openapi.actionSystem.ActionManager
 import com.intellij.openapi.actionSystem.ActionUpdateThread
 import com.intellij.openapi.actionSystem.AnActionEvent
@@ -49,6 +50,7 @@ import com.intellij.openapi.application.asContextElement
 import com.intellij.openapi.diagnostic.Logger
 import com.intellij.openapi.extensions.PluginId
 import com.intellij.openapi.project.DumbAware
+import com.intellij.openapi.project.DumbAwareAction
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.updateSettings.impl.pluginsAdvertisement.FUSEventSource
 import com.intellij.openapi.updateSettings.impl.pluginsAdvertisement.findSuggestedPlugins
@@ -67,12 +69,15 @@ import kotlinx.coroutines.withContext
 import org.jetbrains.annotations.ApiStatus
 import org.jetbrains.annotations.Nls
 import org.jetbrains.annotations.NonNls
+import dev.phantom.ide.PhantomIdeBundle
 import dev.phantom.ide.plugins.GitHubPluginRepository
+import java.awt.BorderLayout
 import java.io.IOException
 import java.util.function.Consumer
 import java.util.function.Predicate
 import java.util.function.Supplier
 import javax.swing.JComponent
+import javax.swing.JPanel
 
 @ApiStatus.Internal
 internal class MarketplacePluginsTab @RequiresEdt constructor(
@@ -80,6 +85,7 @@ internal class MarketplacePluginsTab @RequiresEdt constructor(
   scope: CoroutineScope,
   customizer: PluginManagerCustomizer?,
   searchTextFieldQueryDebouncePeriodMs: Long = 250,
+  private val onRefresh: (() -> Unit)? = null, // phantom-idea: Refresh button that reloads the plugin repositories
 ) : PluginsTab(searchTextFieldQueryDebouncePeriodMs) {
   private val pluginModelFacade: PluginModelFacade = facade
   private val coroutineScope: CoroutineScope = scope
@@ -114,6 +120,24 @@ internal class MarketplacePluginsTab @RequiresEdt constructor(
 
   override fun updateMainSelection(selectionListener: Consumer<in PluginsGroupComponent?>) {
     selectionListener.accept(marketplacePanel)
+  }
+
+  // phantom-idea: a Refresh button beside the search field reloads the repositories and update checks
+  override fun createSearchRow(searchField: JComponent): JComponent {
+    val refresh = onRefresh ?: return searchField
+    val action = object : DumbAwareAction(PhantomIdeBundle.message("phantom.plugins.marketplace.refresh"),
+                                          PhantomIdeBundle.message("phantom.plugins.marketplace.refresh.description"),
+                                          AllIcons.Actions.Refresh) {
+      override fun actionPerformed(e: AnActionEvent) = refresh()
+    }
+    val toolbar = ActionManager.getInstance().createActionToolbar("PhantomMarketplaceRefresh", DefaultActionGroup(action), true)
+    toolbar.targetComponent = searchField
+    toolbar.component.isOpaque = false
+    val row = JPanel(BorderLayout())
+    row.background = searchField.background
+    row.add(searchField, BorderLayout.CENTER)
+    row.add(toolbar.component, BorderLayout.EAST)
+    return row
   }
 
   fun resetCache() {

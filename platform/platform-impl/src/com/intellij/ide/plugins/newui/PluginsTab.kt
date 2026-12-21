@@ -53,7 +53,7 @@ abstract class PluginsTab @RequiresEdt constructor(
   fun createPanel(): JComponent {
     val listPanel = JPanel(BorderLayout())
     listPanel.setBorder(CustomLineBorder(PluginManagerConfigurable.SEARCH_FIELD_BORDER_COLOR, JBUI.insetsTop(1)))
-    listPanel.add(searchTextField, BorderLayout.NORTH)
+    listPanel.add(createSearchRow(searchTextField), BorderLayout.NORTH) // phantom-idea: a tab can add controls beside the search field
     listPanel.add(defaultOrSearchResultsViewPanel)
 
     val splitter: OnePixelSplitter = object : OnePixelSplitter(false, 0.45f) {
@@ -70,6 +70,9 @@ abstract class PluginsTab @RequiresEdt constructor(
 
     return splitter
   }
+
+  // phantom-idea: the row above the plugin list; the Marketplace tab adds a Refresh button
+  protected open fun createSearchRow(searchField: JComponent): JComponent = searchField
 
   @RequiresEdt
   protected abstract fun createPluginsPanel(): JComponent

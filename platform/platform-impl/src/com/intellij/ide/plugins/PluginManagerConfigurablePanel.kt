@@ -312,7 +312,11 @@ class PluginManagerConfigurablePanel @RequiresEdt constructor(searchQuery: Strin
   }
 
   private fun createMarketplaceTab(): MarketplacePluginsTab {
-    return MarketplacePluginsTab(pluginModelFacade, coroutineScope, pluginManagerCustomizer)
+    // phantom-idea: the Marketplace tab's Refresh button drops the cached repository metadata and reloads
+    return MarketplacePluginsTab(pluginModelFacade, coroutineScope, pluginManagerCustomizer, onRefresh = {
+      dev.phantom.ide.plugins.RepositoryMetadataCache.clear()
+      resetPanels()
+    })
   }
 
   private fun createInstalledTab(): InstalledPluginsTab {
