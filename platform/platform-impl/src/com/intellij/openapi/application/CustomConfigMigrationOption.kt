@@ -14,7 +14,8 @@ import java.nio.file.Path
  * [A marker file](com.intellij.openapi.application.ConfigImportHelper.CUSTOM_MARKER_FILE_NAME) is created in the config directory
  * if we need to perform some custom migration on the next startup. The format of the file is defined below.
  *
- * - If we need to start with a clean config ("Restore Default Settings" action), the file is empty.
+ * - If we need to start with a clean config ("Restore Default Settings" action), the format is `start-clean`.
+ *   An empty file is ignored (phantom-idea: an unexplained empty marker once wiped the config and plugins).
  * - If we need to import config from the given place ("Import Settings" action), the format is `import <path>`.
  * - If we need to import config from a previous version the same as it happens if the config directory is absent, the format is `merge-configs`.
  * - If the import has already been performed, but the IDE was restarted (because custom vmoptions were added or removed),
@@ -44,7 +45,8 @@ sealed class CustomConfigMigrationOption {
   override fun toString(): String = getStringPresentation()
 
   object StartWithCleanConfig : CustomConfigMigrationOption() {
-    override fun getStringPresentation(): String = ""
+    // phantom-idea: explicit command instead of an empty file, so a stray empty marker no longer resets the config
+    override fun getStringPresentation(): String = START_CLEAN_COMMAND
     override fun toString(): String = "Start with clean config"
   }
 
@@ -76,6 +78,7 @@ sealed class CustomConfigMigrationOption {
     private const val MIGRATE_PLUGINS_PREFIX = "migrate-plugins "
     private const val SET_PROPERTIES_PREFIX = "set-properties "
     private const val MERGE_CONFIGS_COMMAND = "merge-configs"
+    private const val START_CLEAN_COMMAND = "start-clean" // phantom-idea
 
     @JvmStatic
     fun readCustomConfigMigrationOptionAndRemoveMarkerFile(configDir: Path): CustomConfigMigrationOption? {
@@ -85,7 +88,13 @@ sealed class CustomConfigMigrationOption {
         val lines = Files.readAllLines(markerFile, Charsets.UTF_8)
         val line = lines.firstOrNull()
         return when {
-          line.isNullOrEmpty() -> StartWithCleanConfig
+          // phantom-idea: ignore an empty marker instead of wiping the config; only the explicit command starts clean
+          line.isNullOrBlank() -> {
+            log.warn("Ignoring empty config marker $markerFile")
+            null
+          }
+
+          line == START_CLEAN_COMMAND -> StartWithCleanConfig
 
           line.startsWith(IMPORT_PREFIX) -> {
             val path = markerFile.fileSystem.getPath(line.removePrefix(IMPORT_PREFIX))
