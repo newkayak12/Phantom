@@ -9,11 +9,20 @@ import java.nio.file.Path
 
 class CustomConfigMigrationOptionTest : ConfigImportHelperBaseTest() {
   @Test
-  fun `empty marker file indicates clean config`() {
-    val configDir = createMarkerFile("")
+  fun `start-clean marker file indicates clean config`() {
+    val configDir = createMarkerFile("start-clean")
 
     val option = readOption(configDir)
     assertThat(option).isInstanceOf(CustomConfigMigrationOption.StartWithCleanConfig::class.java)
+  }
+
+  // phantom-idea: an empty marker is ignored and removed instead of wiping the config
+  @Test
+  fun `empty marker file is ignored`() {
+    val configDir = createMarkerFile("")
+
+    assertThat(readOption(configDir)).isNull()
+    assertThat(CustomConfigMigrationOption.doesCustomConfigMarkerExist(configDir)).isFalse()
   }
 
   @Test
