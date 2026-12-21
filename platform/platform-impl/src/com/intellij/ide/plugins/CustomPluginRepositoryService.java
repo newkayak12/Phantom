@@ -34,12 +34,16 @@ public final class CustomPluginRepositoryService implements PluginRepositoryAuth
 
   private Collection<PluginUiModel> myCustomRepositoryPluginsList;
   private Map<String, List<PluginUiModel>> myCustomRepositoryPluginsMap;
+  // phantom-idea: the cached repository lists expire, so an open IDE sees new plugin releases without a restart
+  private static final long CACHE_TTL_NANOS = java.util.concurrent.TimeUnit.HOURS.toNanos(1);
+  private long myLoadedAtNanos;
   private final Object myRepositoriesLock = new Object();
 
   private static final Logger LOG = Logger.getInstance(CustomPluginRepositoryService.class);
 
   public @NotNull Map<String, List<PluginUiModel>> getCustomRepositoryPluginMap() {
     synchronized (myRepositoriesLock) {
+      expireCacheIfStale(); // phantom-idea: cache expiry
       if (myCustomRepositoryPluginsMap != null) {
         return myCustomRepositoryPluginsMap;
       }
@@ -71,6 +75,7 @@ public final class CustomPluginRepositoryService implements PluginRepositoryAuth
       if (myCustomRepositoryPluginsMap == null) {
         myCustomRepositoryPluginsMap = customRepositoryPluginsMap;
         myCustomRepositoryPluginsList = latestCustomPluginsAsMap.values();
+        myLoadedAtNanos = System.nanoTime(); // phantom-idea: cache expiry
       }
       return myCustomRepositoryPluginsMap;
     }
@@ -83,6 +88,7 @@ public final class CustomPluginRepositoryService implements PluginRepositoryAuth
 
   public @NotNull Collection<PluginUiModel> getCustomRepositoryPlugins() {
     synchronized (myRepositoriesLock) {
+      expireCacheIfStale(); // phantom-idea: cache expiry
       if (myCustomRepositoryPluginsList != null) {
         return myCustomRepositoryPluginsList;
       }
@@ -93,6 +99,14 @@ public final class CustomPluginRepositoryService implements PluginRepositoryAuth
 
   public void clearCache() {
     synchronized (myRepositoriesLock) {
+      myCustomRepositoryPluginsList = null;
+      myCustomRepositoryPluginsMap = null;
+    }
+  }
+
+  // phantom-idea: drops lists older than CACHE_TTL_NANOS; call under myRepositoriesLock
+  private void expireCacheIfStale() {
+    if (myCustomRepositoryPluginsMap != null && System.nanoTime() - myLoadedAtNanos > CACHE_TTL_NANOS) {
       myCustomRepositoryPluginsList = null;
       myCustomRepositoryPluginsMap = null;
     }
