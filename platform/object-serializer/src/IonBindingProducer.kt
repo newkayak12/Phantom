@@ -133,7 +133,8 @@ internal class IonBindingProducer(override val propertyCollector: PropertyCollec
 
 private class FileBinding : Binding {
   override fun deserialize(context: ReadContext, hostObject: Any?): Any {
-    return File(context.reader.stringValue())
+    // phantom-idea: intern the path, see StringBinding.deserialize
+    return File(context.reader.stringValue().intern())
   }
 
   override fun serialize(obj: Any, context: WriteContext) {

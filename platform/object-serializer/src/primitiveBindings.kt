@@ -3,6 +3,7 @@
 
 package com.intellij.serialization
 
+import com.amazon.ion.IonType
 import java.lang.reflect.Type
 
 private fun resolved(binding: Binding): NestedBindingFactory = { binding }
@@ -192,7 +193,12 @@ private class DoubleBinding : Binding {
 
 internal class StringBinding : Binding {
   override fun deserialize(context: ReadContext, hostObject: Any?): Any {
-    return context.reader.stringValue()
+    // phantom-idea: every symbol read returns a new String, so a cache such as the external projects data
+    // (project.dat) held tens of thousands of copies of the same group ids, versions and paths per project.
+    // Short strings are written as symbols (see serialize); intern those to share them within and across projects.
+    val reader = context.reader
+    val value = reader.stringValue()
+    return if (reader.type == IonType.SYMBOL) value.intern() else value
   }
 
   override fun serialize(obj: Any, context: WriteContext) {
