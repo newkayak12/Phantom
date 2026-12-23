@@ -5,8 +5,6 @@ import com.intellij.icons.AllIcons
 import com.intellij.ide.JavaUiBundle
 import com.intellij.ide.impl.createNewProjectAsync
 import com.intellij.ide.projectWizard.NewProjectWizard
-import com.intellij.lang.IdeLanguageCustomization
-import com.intellij.lang.java.JavaLanguage
 import com.intellij.openapi.actionSystem.ActionPlaces
 import com.intellij.openapi.actionSystem.ActionUpdateThread
 import com.intellij.openapi.actionSystem.AnAction
@@ -67,7 +65,9 @@ open class NewProjectAction : AnAction(), DumbAware, NewProjectOrModuleAction {
         actionText = action!!.templateText
       }
       else {
-        val inJavaIde = IdeLanguageCustomization.getInstance().primaryIdeLanguages.contains(JavaLanguage.INSTANCE)
+        // phantom-idea: Phantom is not a Java-first IDE (the Java IDE customization is removed from the bundle), so keep
+        // "Project...", "Module..." and "... from Existing Sources..." generic instead of prefixing them with "Java"
+        val inJavaIde = true
         val fromNewSubMenu = isInvokedFromNewSubMenu(action!!, e)
         actionText = action.getActionText(fromNewSubMenu, inJavaIde)
       }
