@@ -31,6 +31,7 @@ import com.intellij.platform.ide.progress.ModalTaskOwner
 import com.intellij.platform.ide.progress.runWithModalProgressBlocking
 import com.intellij.projectImport.DeprecatedProjectBuilderForImport
 import com.intellij.projectImport.ProjectImportProvider
+import dev.phantom.projectImport.openProcessorImportProviders
 import java.awt.Component
 import java.nio.file.Path
 import java.util.function.Predicate
@@ -148,7 +149,9 @@ open class ImportModuleAction : AnAction(), NewProjectOrModuleAction {
     @JvmStatic
     fun getProviders(project: Project?): List<ProjectImportProvider> {
       val providers = ProjectImportProvider.PROJECT_IMPORT_PROVIDER.extensions
-      return providers.filter { if (project == null) it.canCreateNewProject() else it.canImportModule() }
+      val filtered = providers.filter { if (project == null) it.canCreateNewProject() else it.canImportModule() }
+      // phantom-idea: also list the plugins' project open processors (Swift, ...) when importing a new project
+      return if (project == null) filtered + openProcessorImportProviders(filtered) else filtered
     }
 
     @JvmStatic

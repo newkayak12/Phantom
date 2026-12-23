@@ -17,6 +17,7 @@
 
 ## 미배포 (v26.11.13.1 이후)
 
+- 기능(Phantom 플러그인): File > New > Project from Existing Sources의 "Import project from external model" 목록에 플러그인이 등록한 프로젝트 열기 처리기(ProjectOpenProcessor)를 모두 보인다. Swift처럼 가져오기 제공자가 없는 플러그인도 설치하면 목록에 나타나고, 고르면 File > Open과 같은 방식으로 연다. Gradle·Maven처럼 이미 제공자가 있는 것은 한 번만 보인다.
 - 성능·인덱싱: 저장된 Gradle 프로젝트 데이터(project.dat)를 읽을 때 짧은 문자열과 파일 경로를 intern한다. 같은 저장소의 워크트리 여러 개를 열면 그룹 ID, 버전, 경로 문자열이 프로젝트마다 수만 개씩 중복되던 메모리(측정한 덤프에서 외부 프로젝트 데이터 34MB 중 약 11MB)를 줄인다. (PR #148)
 - 플러그인: Settings > Plugins > Marketplace 탭 검색창 옆에 새로고침 버튼을 둔다. 저장소 메타데이터 캐시를 버리고 목록과 업데이트 확인을 다시 불러와 재시작 없이 새 플러그인 릴리스를 본다. 사용자 지정 저장소 목록 캐시는 1시간 뒤 만료된다.
 - 버그 수정: Plugins 설정의 Marketplace 탭을 다시 불러올 때 이전 플러그인 업데이트 구독을 취소한다. 설정 창을 닫은 뒤에도 플러그인 목록 컴포넌트 수백 개가 메모리에 남던 누수를 고친다. (PR #146)
